@@ -55,19 +55,19 @@ flowchart LR
 
 ## The staff
 
-| | Who | Their job | On duty |
+| | What it does | Agent | When it runs |
 |---|---|---|---|
-| 01 | **M. Gustave** | The concierge. A morning briefing: vitals, git, ports. | Login and every new terminal |
-| 02 | **Serge X.** | The butler. Sorts everything dropped in Downloads and Desktop. | Always |
-| 03 | **Dimitri** | Keeps watch over ports, logs and processes. | Always |
-| 04 | **Zero** | The lobby boy. Sweeps old screenshots and duplicates. | Scheduled |
-| 05 | **Ivan** | Makes the world go quiet. Focus mode that blocks distracting sites. | On demand |
-| 06 | **Jopling** | Appears only when a process runs away with the CPU or memory. | Always |
-| 07 | **Henckels** | Inspects the network and Wi-Fi. | Always |
-| 08 | **Kovacs** | The lawyer. Uncommitted work does not go unnoticed. | Daily, 8 pm |
-| 09 | **Clotilde** | Clears every cache overnight. | Daily, 3 am |
-| 10 | **Ludwig** | A full inspection of the premises. | Sundays, 10 am |
-| 11 | **Agatha** | Keeps the secrets: project archives and dotfile backups. | On demand |
+| 01 | Morning briefing: system vitals, git status and open ports | M. Gustave | At login and in every new terminal |
+| 02 | Sorts files dropped into Downloads and Desktop into folders | Serge X. | Always |
+| 03 | Watches ports, logs and processes and flags anything odd | Dimitri | Always |
+| 04 | Deletes old screenshots and duplicate files | Zero | Scheduled |
+| 05 | Focus mode: blocks distracting sites through a proxy, no sudo | Ivan | On demand |
+| 06 | Warns when a process runs away with the CPU or memory | Jopling | Always |
+| 07 | Checks the network and Wi-Fi connection | Henckels | Always |
+| 08 | Reminds you about uncommitted git work | Kovacs | Daily, 8 pm |
+| 09 | Clears caches overnight | Clotilde | Daily, 3 am |
+| 10 | Full weekly health check of the Mac | Ludwig | Sundays, 10 am |
+| 11 | Archives projects and backs up dotfiles | Agatha | On demand |
 
 ## Check in
 
