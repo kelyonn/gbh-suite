@@ -140,12 +140,14 @@ def check_data_dir() -> list[str]:
 
 
 def check_tools() -> list[str]:
+    # terminal-notifier is checked by check_notifications through the same
+    # resolver the notifier uses. A PATH lookup here failed under launchd,
+    # whose PATH has no Homebrew or ~/Applications entries.
     lines: list[str] = []
     for tool, install_hint in [
-        ("terminal-notifier", "brew install terminal-notifier"),
-        ("networksetup",      None),  # always present on macOS
+        ("networksetup", None),  # always present on macOS
     ]:
-        if shutil.which(tool):
+        if shutil.which(tool) or Path("/usr/sbin", tool).exists():
             lines.append(_ok(f"{tool} installed"))
         else:
             lines.append(_err(f"{tool} not found"))

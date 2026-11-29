@@ -80,3 +80,11 @@ def test_notification_summarizes_multiple_issues(monkeypatch, spy_notify):
     assert "2 issue" in message
     assert "Server" in message
     assert "Dimitri" in message
+
+
+def test_check_tools_passes_with_launchd_path(monkeypatch):
+    # launchd runs agents with a bare PATH; the tool check must not report
+    # false failures there (it made the doctor agent exit 1 every morning).
+    monkeypatch.setenv("PATH", "/usr/bin:/bin")
+    lines = doctor.check_tools()
+    assert not any("not found" in line for line in lines)
