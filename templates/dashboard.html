@@ -4,739 +4,278 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-store">
-<title>GBH Concierge</title>
+<title>The GBH Suite</title>
 <link rel="icon" type="image/png" href="/static/favicon.png?v={{ favicon_v }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #0a0a0a;
-  --surface: #141414;
-  --surface2: #1c1c1c;
-  --border: #242424;
-  --gold: #c9a84c;
-  --gold-dim: #8a6f2e;
-  --green: #22c55e;
-  --red: #ef4444;
-  --blue: #60a5fa;
-  --muted: #555;
-  --text: #e2e2e2;
-  --text-dim: #888;
-  --radius: 14px;
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: 'Inter', -apple-system, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  padding: 2rem 1.5rem;
-}
-.wrap { max-width: 860px; margin: 0 auto; }
+*{box-sizing:border-box;min-width:0}.wrap{max-width:1200px;margin:0 auto;padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.bar{height:6px;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;border-radius:3px}button,.btn{min-height:44px;cursor:pointer;font:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s,background .2s,color .2s}button:hover,.btn:hover{transform:translateY(-2px)}svg .a{transform-box:fill-box}@media(max-width:820px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g2{grid-template-columns:minmax(0,1fr)}.hs{display:none!important}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}.nv{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}.nv a{color:#4A0F2B;text-decoration:none;font-weight:600}.nv a:hover{color:#8E1F48}
+h1,h2{font-family:"Bodoni Moda",Georgia,serif;font-weight:600;margin:0;line-height:1.05;color:#4A0F2B}h2{font-size:32px;margin-bottom:18px}
+.pl,.cd{background:#FFF6F8;border:2px solid #4A0F2B;border-radius:18px;padding:20px;box-shadow:6px 6px 0 #4A0F2B;transition:transform .25s,box-shadow .25s}.pl:hover,.cd:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 #4A0F2B}
+.pk{font-size:15px;font-weight:600;color:#7A3A57}.pv{font-family:"Bodoni Moda",serif;font-size:46px;font-weight:600}.pu{font-size:18px;margin-left:4px}.pl .bar{margin-top:12px}
+.rr{display:grid;grid-template-columns:14px 92px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px dashed #D79AAD}.rl{color:#6B3A50}.rw{font-size:14px;color:#6B3A50}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:#C9A7B5}.dot.on{background:#2E8B63;box-shadow:0 0 0 4px #CDEBDD;animation:d1p 2s infinite}.dot.sched{background:#E0A93B}.dot.idle{background:#8A7FB3}
+.pt{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:#FFFFFF;border:2px solid #4A0F2B;font-weight:600}
+.mv{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed #D79AAD}.mn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tg{font-size:13px;padding:3px 10px;border-radius:999px;background:#A9D8C5}.tm{font-size:14px;color:#6B3A50}
+.b1{background:#8E1F48;color:#FFF6F8;border:0;border-radius:999px;padding:0 22px;font-weight:600}.b2{background:transparent;color:#4A0F2B;border:2px solid #4A0F2B;border-radius:999px;padding:0 20px;font-weight:600}
+@keyframes d1b{50%{transform:translateY(-4px)}}@keyframes d1w{50%{transform:rotate(-40deg)}}@keyframes d1l{0%,12%{transform:translateY(0)}30%,45%{transform:translateY(120px)}62%,78%{transform:translateY(240px)}100%{transform:translateY(0)}}@keyframes d1s{to{transform:translateY(640px)}}@keyframes d1g{50%{opacity:.25}}@keyframes d1f{50%{transform:skewY(8deg)}}@keyframes d1c{to{transform:translateX(80px)}}@keyframes d1p{50%{box-shadow:0 0 0 7px #CDEBDD}}@keyframes d1r{0%,90%{transform:rotate(0)}94%{transform:rotate(-14deg)}98%{transform:rotate(12deg)}}@keyframes d1d{50%{transform:scaleX(.2)}}
+.d1bob{animation:d1b 1.6s ease-in-out infinite}.d1wave{transform-origin:50% 10%;animation:d1w 2.4s ease-in-out infinite}.d1lift{animation:d1l 9s ease-in-out infinite}.d1snow{animation:d1s 9s linear infinite}.d1lamp{animation:d1g 3s ease-in-out infinite}.d1fl{transform-origin:0 50%;animation:d1f 1.8s ease-in-out infinite}.d1cl{animation:d1c 14s ease-in-out infinite alternate}.d1bell{transform-origin:50% 100%;animation:d1r 4s infinite}.d1door{transform-origin:50% 50%;animation:d1d 3s ease-in-out infinite}h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:600;margin:0 0 10px;font-size:24px}.sec{padding-top:22px;padding-bottom:22px}.eyb{font-size:15px;color:#7A3A57;margin:0 0 6px}.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#fff;border:2px solid #4A0F2B;font-size:14px;font-weight:600}.room:hover{filter:brightness(1.04)}
+:root{--bg:#F6CAD2;--ink:#4A0F2B;--paper:#FFF6F8;--card-shadow:#4A0F2B;--sk1:#FBE3E7;--sk2:#F3B9C6;--mt1:#D9C9EE;--mt2:#BBA7DF;--gd:#F2E6EC;--muted:#6B3A50}
+body.night{--bg:#1E1433;--ink:#F3E6F0;--paper:#2A1D45;--card-shadow:#0E0A1A;--sk1:#2B1840;--sk2:#4A2B5E;--mt1:#5B4A7E;--mt2:#45356A;--gd:#D8D0E6;--muted:#CDBEDB}
+html,body{margin:0}body{font-family:"Josefin Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--bg);transition:background .4s}
+h1,h2,h3{color:var(--ink)}
+.pl,.cd{background:var(--paper);border-color:var(--ink);box-shadow:6px 6px 0 var(--card-shadow)}.pl:hover,.cd:hover{box-shadow:9px 9px 0 var(--card-shadow)}.pk,.eyb{color:var(--muted)}
+.nv a{color:var(--ink)}.b2{color:var(--ink);border-color:var(--ink)}
+.hero{display:block;width:100%;height:auto;border-radius:22px}.sk1{stop-color:var(--sk1)}.sk2{stop-color:var(--sk2)}.mt1{fill:var(--mt1)}.mt2{fill:var(--mt2)}.gd{fill:var(--gd)}.moonbite{fill:var(--sk1)}
+.nightonly{display:none}body.night .nightonly{display:inline}body.night .dayonly{display:none}
+.room .lamp{opacity:0}.room .shade{fill:#C9B9C2}.room.on .lamp{opacity:.55}.room.on .shade{fill:#F7DE9A}.room.live:not(.on) .d1bob,.room.live:not(.on) .d1wave,.room:not(.live) .lamp{animation:none}.room.on .offtxt{display:none}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:34px;height:34px}.brand b{font-family:"Bodoni Moda",serif;font-size:22px;font-weight:600}
+.live-pill{display:inline-flex;align-items:center;gap:8px;font-size:15px}.ws-dot{width:10px;height:10px;border-radius:50%;background:#C9A7B5}.ws-dot.live{background:#2E8B63;box-shadow:0 0 0 4px #CDEBDD;animation:d1p 2s infinite}
+.sec{padding-top:36px}.vbar{height:8px;border-radius:4px;background:#EAD3DB;overflow:hidden;margin-top:12px;border:1.5px solid var(--ink)}.vbar i{display:block;height:100%;width:0;background:#8E1F48;transition:width .5s}
+.sdot{width:12px;height:12px;border-radius:50%;display:inline-block;background:#C9A7B5;flex:none}.sdot.on{background:#2E8B63;box-shadow:0 0 0 4px #CDEBDD}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start}.rh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.rh h3{margin:0}.rd{color:var(--muted);margin:0 0 12px}
+.feed{max-height:260px;overflow:auto;margin-bottom:12px}.feed-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:9px 0;border-bottom:1.5px dashed #D79AAD;font-size:15px}.fi-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,Menlo,monospace;font-size:14px}.fi-cat{font-weight:600}.fi-time{color:var(--muted)}
+.ports{display:flex;flex-wrap:wrap;gap:10px}.port-pill{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:var(--paper);border:2px solid var(--ink);font-weight:600}.pdot{width:10px;height:10px;border-radius:50%;background:#C9A7B5}.pdot.on{background:#2E8B63}
+.sched{list-style:none;margin:0;padding:0}.sched li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1.5px dashed #D79AAD}.sched b{font-family:"Bodoni Moda",serif;font-size:19px}
+.focus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}@media(max-width:820px){.focus{grid-template-columns:minmax(0,1fr)}}
+.ring{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}#ring-arc{transition:stroke-dashoffset .5s}.ring text{fill:var(--ink)}
+.focus-progress-fill{display:none}.focus-timer{text-align:center;margin:10px 0 0;color:var(--muted);min-height:1.5em}.focus-timer.paused{color:#8E1F48}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ctl input{width:96px;min-height:44px;border-radius:999px;border:2px solid var(--ink);padding:0 14px;font:inherit;background:var(--paper);color:var(--ink)}
+.stats{display:flex;gap:28px;margin:18px 0}.stats .pv{font-size:34px}
+.chart{display:flex;gap:8px;align-items:flex-end;height:120px;margin-top:8px}.focus-bar{flex:1;background:#BBA7DF;border:2px solid var(--ink);border-radius:8px 8px 0 0;min-height:4px}.focus-bar.today{background:#8E1F48}.chart-labels{display:flex;gap:8px;margin-top:6px}.chart-labels span{flex:1;text-align:center;font-size:13px;font-weight:600}
+@keyframes hang{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}.hanger{transform-origin:50% 0;animation:hang 3s ease-in-out infinite;flex:none}body:not(.focusing) .hanger{animation:none}
+.foot{background:#8E1F48;color:#FFF6F8;padding:40px 0;margin-top:56px}.foot h2{color:#FFF6F8;font-size:26px}.cmd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.cmd div{background:#6E1838;border-radius:12px;padding:14px 16px}.cmd code{font-family:ui-monospace,Menlo,monospace;color:#F7DE9A;font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:#4A0F2B;color:#FFF6F8;padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:9;max-width:90vw}.toast.show{transform:translate(-50%,0)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #8E1F48;outline-offset:3px}
 
-/* ── Header ── */
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 1.75rem;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: .55rem;
-}
-.brand-icon {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  display: block;
-}
-.header-left h1 {
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-.header-left p {
-  font-size: .75rem;
-  color: var(--muted);
-  margin-top: .2rem;
-  letter-spacing: .04em;
-}
-.ws-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--muted);
-  transition: background .4s;
-}
-.ws-dot.live { background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulse 2s infinite; }
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
-
-/* ── Metrics grid ── */
-.metrics {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: .85rem;
-  margin-bottom: .85rem;
-}
-@media(max-width:600px){ .metrics{ grid-template-columns: repeat(2,1fr); } }
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.25rem 1rem;
-  position: relative;
-  overflow: hidden;
-  transition: border-color .2s;
-}
-.card:hover { border-color: var(--gold-dim); }
-.card::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: linear-gradient(135deg, rgba(201,168,76,.04) 0%, transparent 60%);
-  pointer-events: none;
-}
-.card-label {
-  font-size: .65rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: .65rem;
-}
-.card-value {
-  font-size: 2.2rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--gold);
-  font-variant-numeric: tabular-nums;
-  transition: color .3s;
-}
-.card-unit {
-  font-size: .85rem;
-  font-weight: 600;
-  color: var(--gold-dim);
-  margin-left: .2rem;
-}
-.card-bar {
-  height: 3px;
-  background: var(--border);
-  border-radius: 2px;
-  margin-top: .85rem;
-  overflow: hidden;
-}
-.card-bar-fill {
-  height: 100%;
-  border-radius: 2px;
-  background: var(--gold);
-  transition: width .6s ease, background .4s;
-}
-
-/* ── Row of 2 ── */
-.row2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: .85rem;
-  margin-bottom: .85rem;
-}
-@media(max-width:600px){ .row2{ grid-template-columns: 1fr; } }
-
-/* ── Staff ── */
-.staff-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: .6rem;
-}
-.staff-item {
-  display: flex;
-  align-items: center;
-  gap: .55rem;
-  padding: .7rem .85rem;
-  background: var(--surface2);
-  border-radius: 10px;
-  font-size: .85rem;
-  font-weight: 500;
-}
-.sdot {
-  width: 9px; height: 9px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  transition: background .3s, box-shadow .3s;
-}
-.sdot.on  { background: var(--green); box-shadow: 0 0 7px var(--green); }
-.sdot.off { background: var(--muted); }
-
-/* ── Section label ── */
-.section-label {
-  font-size: .65rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: .75rem;
-}
-
-/* ── Ports ── */
-.ports-row { display: flex; flex-wrap: wrap; gap: .5rem; }
-.port-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: .35rem;
-  padding: .35rem .7rem;
-  background: var(--surface2);
-  border-radius: 8px;
-  font-size: .8rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-}
-.pdot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  transition: background .3s;
-}
-.pdot.on  { background: var(--green); }
-.pdot.off { background: var(--muted); }
-
-/* ── Serge Feed ── */
-.feed { max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: .45rem; }
-.feed::-webkit-scrollbar { width: 4px; }
-.feed::-webkit-scrollbar-track { background: transparent; }
-.feed::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-.feed-item {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  font-size: .8rem;
-  color: var(--text-dim);
-  animation: slidein .3s ease;
-}
-@keyframes slidein { from{opacity:0;transform:translateX(10px)} to{opacity:1;transform:none} }
-.feed-item .fi-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
-.feed-item .fi-cat  { font-size: .7rem; padding: .2rem .5rem; background: var(--border); border-radius: 5px; white-space: nowrap; }
-.feed-item .fi-time { font-size: .68rem; color: var(--muted); white-space: nowrap; }
-.feed-empty { font-size: .8rem; color: var(--muted); padding: .5rem 0; }
-
-/* ── Focus history stats ── */
-.focus-stats {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  margin-bottom: .9rem;
-  padding-bottom: .75rem;
-  border-bottom: 1px solid var(--border);
-}
-.focus-stat-val {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--gold);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-.focus-stat-label {
-  font-size: .65rem;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  color: var(--muted);
-  margin-top: .2rem;
-}
-.focus-chart {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  height: 32px;
-  margin-top: .6rem;
-}
-.focus-bar {
-  flex: 1;
-  border-radius: 3px 3px 0 0;
-  background: var(--gold-dim);
-  opacity: .7;
-  min-height: 3px;
-  transition: height .4s ease, opacity .2s;
-  position: relative;
-}
-.focus-bar.today { background: var(--gold); opacity: 1; }
-.focus-bar:hover { opacity: 1; }
-.focus-chart-labels {
-  display: flex;
-  gap: 4px;
-  margin-top: 3px;
-}
-.focus-chart-labels span {
-  flex: 1;
-  text-align: center;
-  font-size: .58rem;
-  color: var(--muted);
-}
-
-/* ── Focus ── */
-.focus-presets { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .6rem; }
-.focus-custom  { display: flex; gap: .5rem; align-items: center; }
-.focus-session { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .85rem; }
-.focus-btn {
-  padding: .45rem .9rem;
-  font-size: .8rem;
-  font-weight: 600;
-  font-family: inherit;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface2);
-  color: var(--text);
-  cursor: pointer;
-  transition: border-color .15s, background .15s;
-  white-space: nowrap;
-}
-.focus-btn:hover { border-color: var(--gold-dim); background: #222; }
-.focus-btn.start-btn  { border-color: var(--gold-dim); color: var(--gold); }
-.focus-btn.start-btn:hover { background: rgba(201,168,76,.08); }
-.focus-btn.stop-btn   { border-color: var(--red);   color: var(--red); }
-.focus-btn.pause-btn  { border-color: var(--blue);  color: var(--blue); }
-.focus-btn.resume-btn { border-color: var(--green); color: var(--green); }
-.focus-input {
-  width: 120px;
-  padding: .42rem .75rem;
-  font-size: .8rem;
-  font-family: inherit;
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--text);
-  outline: none;
-  transition: border-color .15s;
-}
-.focus-input:focus { border-color: var(--gold-dim); }
-.focus-input::placeholder { color: var(--muted); }
-.focus-input::-webkit-inner-spin-button,
-.focus-input::-webkit-outer-spin-button { -webkit-appearance: none; }
-.focus-progress {
-  height: 6px;
-  background: var(--border);
-  border-radius: 3px;
-  overflow: hidden;
-  margin-top: .4rem;
-}
-.focus-progress-fill {
-  height: 100%;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--gold-dim), var(--gold));
-  transition: width 1s linear;
-}
-.focus-progress-fill.paused {
-  background: var(--blue);
-  opacity: .6;
-}
-.focus-timer {
-  font-size: .85rem;
-  color: var(--gold);
-  font-weight: 600;
-  margin-top: .5rem;
-  font-variant-numeric: tabular-nums;
-  min-height: 1.2em;
-}
-.focus-timer.paused { color: var(--blue); }
-
-/* ── Actions ── */
-.actions { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: .85rem; }
-.btn {
-  flex: 1;
-  min-width: 160px;
-  padding: .85rem 1rem;
-  font-size: .82rem;
-  font-weight: 600;
-  font-family: inherit;
-  border: none;
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition: opacity .15s, transform .1s;
-}
-.btn:hover { opacity: .88; }
-.btn:active { transform: scale(.98); }
-.btn-gold  { background: var(--gold); color: #0a0a0a; }
-.btn-ghost { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
-
-/* ── Zero last run ── */
-.zero-info { font-size: .85rem; color: var(--text-dim); }
-.zero-info strong { color: var(--gold); font-weight: 600; }
-
-/* ── Toast ── */
-#toast {
-  position: fixed; left: 50%; bottom: 2rem;
-  transform: translateX(-50%);
-  padding: .8rem 1.4rem;
-  background: var(--surface2);
-  border: 1px solid var(--gold-dim);
-  border-radius: 12px;
-  font-size: .85rem;
-  color: var(--text);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity .25s, bottom .25s;
-  z-index: 999;
-  white-space: nowrap;
-}
-#toast.show { opacity: 1; bottom: 2.5rem; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<nav class="wrap nv"><div class="brand"><img src="/static/favicon.png?v={{ favicon_v }}" alt=""><b>The GBH Suite</b></div>
+<div style="display:flex;flex-wrap:wrap;gap:22px"><a href="#rooms">Rooms</a><a href="#focus">Focus</a><a href="#housekeeping">Housekeeping</a></div>
+<span class="live-pill"><span id="ws-dot" class="ws-dot"></span><span id="clock"></span></span></nav>
 
-  <!-- Header -->
-  <div class="header">
-    <div class="header-left">
-      <div class="brand">
-        <img src="/static/favicon.png?v={{ favicon_v }}" alt="" class="brand-icon">
-        <h1>Grand Budapest Hotel</h1>
-      </div>
-      <p id="clock">—</p>
-    </div>
-    <div id="ws-dot" class="ws-dot" title="WebSocket connection"></div>
-  </div>
+<div class="wrap"><svg class="hero" viewBox="0 0 1200 620" role="img" aria-label="The hotel in cross-section. Lit rooms are staff on duty right now."><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sk1"></stop><stop offset="1" class="sk2"></stop></linearGradient></defs><rect width="1200" height="620" fill="url(#sky)"></rect><g class="nightonly"><circle cx="0" cy="10" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-0s"></circle><circle cx="149" cy="63" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-1s"></circle><circle cx="298" cy="116" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-2s"></circle><circle cx="447" cy="169" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-3s"></circle><circle cx="596" cy="22" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-0s"></circle><circle cx="745" cy="75" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-1s"></circle><circle cx="894" cy="128" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-2s"></circle><circle cx="1043" cy="181" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-3s"></circle><circle cx="1192" cy="34" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-0s"></circle><circle cx="141" cy="87" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-1s"></circle><circle cx="290" cy="140" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-2s"></circle><circle cx="439" cy="193" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-3s"></circle><circle cx="588" cy="46" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-0s"></circle><circle cx="737" cy="99" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-1s"></circle><circle cx="886" cy="152" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-2s"></circle><circle cx="1035" cy="205" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-3s"></circle><circle cx="1184" cy="58" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-0s"></circle><circle cx="133" cy="111" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-1s"></circle><circle cx="282" cy="164" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-2s"></circle><circle cx="431" cy="17" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-3s"></circle><circle cx="580" cy="70" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-0s"></circle><circle cx="729" cy="123" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-1s"></circle><circle cx="878" cy="176" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-2s"></circle><circle cx="1027" cy="29" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-3s"></circle><circle cx="1176" cy="82" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-0s"></circle><circle cx="125" cy="135" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-1s"></circle><circle cx="274" cy="188" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-2s"></circle><circle cx="423" cy="41" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-3s"></circle><circle cx="572" cy="94" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-0s"></circle><circle cx="721" cy="147" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-1s"></circle><circle cx="870" cy="200" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-2s"></circle><circle cx="1019" cy="53" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-3s"></circle><circle cx="1168" cy="106" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-0s"></circle><circle cx="117" cy="159" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-1s"></circle><circle cx="266" cy="12" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-2s"></circle><circle cx="415" cy="65" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-3s"></circle><circle cx="564" cy="118" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-0s"></circle><circle cx="713" cy="171" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-1s"></circle><circle cx="862" cy="24" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-2s"></circle><circle cx="1011" cy="77" r="1.6" fill="#FFF" class="a d1lamp" style="animation-delay:-3s"></circle><circle cx="1060" cy="80" r="34" fill="#FFF3D6"></circle><circle cx="1074" cy="72" r="30" class="moonbite"></circle></g><g class="a d1cl dayonly"><ellipse cx="180" cy="90" rx="70" ry="16" fill="#FFF5F7"></ellipse><ellipse cx="220" cy="80" rx="40" ry="14" fill="#FFF5F7"></ellipse><ellipse cx="980" cy="120" rx="80" ry="15" fill="#FFF5F7"></ellipse></g><path class="mt1" d="M0 420 L140 250 L260 360 L420 210 L600 380 L760 230 L920 340 L1060 220 L1200 330 V620 H0Z"></path><path d="M140 250 L175 292 L150 286 L128 300Z M420 210 L462 260 L432 252 L400 268Z M760 230 L800 276 L770 270 L742 286Z M1060 220 L1098 262 L1070 258 L1040 270Z" fill="#FFFFFF"></path><path class="mt2" d="M0 470 L200 350 L380 450 L560 340 L760 450 L980 360 L1200 440 V620 H0Z"></path><rect class="gd" x="0" y="540" width="1200" height="80"></rect><path d="M226 170 L226 120 Q600 40 974 120 L974 170Z" fill="#8E1F48"></path><rect x="338" y="104" width="44" height="40" rx="20" fill="#F7DE9A"></rect><rect x="348" y="116" width="24" height="22" rx="10" fill="#4A0F2B"></rect><rect x="578" y="88" width="44" height="40" rx="20" fill="#F7DE9A"></rect><rect x="588" y="100" width="24" height="22" rx="10" fill="#4A0F2B"></rect><rect x="818" y="104" width="44" height="40" rx="20" fill="#F7DE9A"></rect><rect x="828" y="116" width="24" height="22" rx="10" fill="#4A0F2B"></rect><rect x="598" y="22" width="4" height="70" fill="#4A0F2B"></rect><path class="a d1fl" d="M602 24 L650 34 L602 44Z" fill="#A9D8C5"></path><rect x="226" y="166" width="748" height="372" fill="#F2A7B8"></rect><g class="room"><rect x="240" y="170" width="152" height="112" fill="#E9D7F7"></rect><rect x="240" y="266" width="152" height="16" fill="#E9B6C2"></rect><circle cx="360" cy="192" r="18" fill="#FFF3B5" class="a lamp d1lamp"></circle><rect x="357" y="178" width="6" height="10" fill="#4A0F2B"></rect><path class="shade" d="M350 198 L370 198 L364 188 L356 188Z"></path><text x="250" y="192" font-family="Josefin Sans, sans-serif" font-size="14" font-weight="600" fill="#4A0F2B">Ludwig</text><g transform="translate(302 268) scale(1.05)"><g class="a "><rect x="-6" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="1.5" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="-9" y="-38" width="18" height="24" rx="5" fill="#6C4E9E"></rect><rect x="-13" y="-36" width="5" height="16" rx="2.5" fill="#6C4E9E" class="a "></rect><rect x="8" y="-36" width="5" height="16" rx="2.5" fill="#6C4E9E"></rect><circle cx="0" cy="-30" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-24" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-46" r="8" fill="#F2C9A8"></circle><rect x="-6" y="-58" width="12" height="7" rx="1.5" fill="#6C4E9E"></rect></g></g><text x="250" y="210" font-family="Josefin Sans, sans-serif" font-size="13" fill="#7A4D62">Sundays</text></g><g class="room"><rect x="400" y="170" width="152" height="112" fill="#FDE6C6"></rect><rect x="400" y="266" width="152" height="16" fill="#E9B6C2"></rect><circle cx="520" cy="192" r="18" fill="#FFF3B5" class="a lamp d1lamp"></circle><rect x="517" y="178" width="6" height="10" fill="#4A0F2B"></rect><path class="shade" d="M510 198 L530 198 L524 188 L516 188Z"></path><text x="410" y="192" font-family="Josefin Sans, sans-serif" font-size="14" font-weight="600" fill="#4A0F2B">Clotilde</text><g transform="translate(462 268) scale(1.05)"><g class="a "><rect x="-6" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="1.5" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="-9" y="-38" width="18" height="24" rx="5" fill="#C24D6E"></rect><rect x="-13" y="-36" width="5" height="16" rx="2.5" fill="#C24D6E" class="a "></rect><rect x="8" y="-36" width="5" height="16" rx="2.5" fill="#C24D6E"></rect><circle cx="0" cy="-30" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-24" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-46" r="8" fill="#F2C9A8"></circle><rect x="-6" y="-58" width="12" height="7" rx="1.5" fill="#C24D6E"></rect></g></g><text x="410" y="210" font-family="Josefin Sans, sans-serif" font-size="13" fill="#7A4D62">3 am</text></g><g class="room"><rect x="640" y="170" width="152" height="112" fill="#D7EEE4"></rect><rect x="640" y="266" width="152" height="16" fill="#E9B6C2"></rect><circle cx="760" cy="192" r="18" fill="#FFF3B5" class="a lamp d1lamp"></circle><rect x="757" y="178" width="6" height="10" fill="#4A0F2B"></rect><path class="shade" d="M750 198 L770 198 L764 188 L756 188Z"></path><text x="650" y="192" font-family="Josefin Sans, sans-serif" font-size="14" font-weight="600" fill="#4A0F2B">Kovacs</text><g transform="translate(702 268) scale(1.05)"><g class="a "><rect x="-6" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="1.5" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="-9" y="-38" width="18" height="24" rx="5" fill="#2E6B57"></rect><rect x="-13" y="-36" width="5" height="16" rx="2.5" fill="#2E6B57" class="a "></rect><rect x="8" y="-36" width="5" height="16" rx="2.5" fill="#2E6B57"></rect><circle cx="0" cy="-30" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-24" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-46" r="8" fill="#F2C9A8"></circle><rect x="-6" y="-58" width="12" height="7" rx="1.5" fill="#2E6B57"></rect></g></g><text x="650" y="210" font-family="Josefin Sans, sans-serif" font-size="13" fill="#7A4D62">8 pm</text></g><g class="room"><rect x="800" y="170" width="152" height="112" fill="#FBD5DD"></rect><rect x="800" y="266" width="152" height="16" fill="#E9B6C2"></rect><circle cx="920" cy="192" r="18" fill="#FFF3B5" class="a lamp d1lamp"></circle><rect x="917" y="178" width="6" height="10" fill="#4A0F2B"></rect><path class="shade" d="M910 198 L930 198 L924 188 L916 188Z"></path><text x="810" y="192" font-family="Josefin Sans, sans-serif" font-size="14" font-weight="600" fill="#4A0F2B">Agatha</text><g transform="translate(862 268) scale(1.05)"><g class="a "><rect x="-6" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="1.5" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="-9" y="-38" width="18" height="24" rx="5" fill="#8E1F48"></rect><rect x="-13" y="-36" width="5" height="16" rx="2.5" fill="#8E1F48" class="a "></rect><rect x="8" y="-36" width="5" height="16" rx="2.5" fill="#8E1F48"></rect><circle cx="0" cy="-30" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-24" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-46" r="8" fill="#F2C9A8"></circle><rect x="-6" y="-58" width="12" height="7" rx="1.5" fill="#8E1F48"></rect></g></g><text x="810" y="210" font-family="Josefin Sans, sans-serif" font-size="13" fill="#7A4D62">On call</text></g><g class="room"><rect x="240" y="290" width="152" height="112" fill="#FFF0C9"></rect><rect x="240" y="386" width="152" height="16" fill="#E9B6C2"></rect><circle cx="360" cy="312" r="18" fill="#FFF3B5" class="a lamp d1lamp"></circle><rect x="357" y="298" width="6" height="10" fill="#4A0F2B"></rect><path class="shade" d="M350 318 L370 318 L364 308 L356 308Z"></path><text x="250" y="312" font-family="Josefin Sans, sans-serif" font-size="14" font-weight="600" fill="#4A0F2B">Zero</text><g transform="translate(302 388) scale(1.05)"><g class="a "><rect x="-6" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="1.5" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="-9" y="-38" width="18" height="24" rx="5" fill="#7A3FA0"></rect><rect x="-13" y="-36" width="5" height="16" rx="2.5" fill="#7A3FA0" class="a "></rect><rect x="8" y="-36" width="5" height="16" rx="2.5" fill="#7A3FA0"></rect><circle cx="0" cy="-30" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-24" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-46" r="8" fill="#F2C9A8"></circle><rect x="-6" y="-58" width="12" height="7" rx="1.5" fill="#7A3FA0"></rect></g></g><text x="250" y="330" font-family="Josefin Sans, sans-serif" font-size="13" fill="#7A4D62">Scheduled</text></g><g class="room"><rect x="400" y="290" width="152" height="112" fill="#DDE6FA"></rect><rect x="400" y="386" width="152" height="16" fill="#E9B6C2"></rect><circle cx="520" cy="312" r="18" fill="#FFF3B5" class="a lamp d1lamp"></circle><rect x="517" y="298" width="6" height="10" fill="#4A0F2B"></rect><path class="shade" d="M510 318 L530 318 L524 308 L516 308Z"></path><text x="410" y="312" font-family="Josefin Sans, sans-serif" font-size="14" font-weight="600" fill="#4A0F2B">Ivan</text><g transform="translate(462 388) scale(1.05)"><g class="a "><rect x="-6" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="1.5" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="-9" y="-38" width="18" height="24" rx="5" fill="#3D5BA9"></rect><rect x="-13" y="-36" width="5" height="16" rx="2.5" fill="#3D5BA9" class="a "></rect><rect x="8" y="-36" width="5" height="16" rx="2.5" fill="#3D5BA9"></rect><circle cx="0" cy="-30" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-24" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-46" r="8" fill="#F2C9A8"></circle><rect x="-6" y="-58" width="12" height="7" rx="1.5" fill="#3D5BA9"></rect></g></g><text x="410" y="330" font-family="Josefin Sans, sans-serif" font-size="13" fill="#7A4D62">On call</text></g><g id="room-jopling" class="room live {{ 'on' if vitals.staff.jopling else '' }}"><rect x="640" y="290" width="152" height="112" fill="#F7D2C4"></rect><rect x="640" y="386" width="152" height="16" fill="#E9B6C2"></rect><circle cx="760" cy="312" r="18" fill="#FFF3B5" class="a lamp d1lamp"></circle><rect x="757" y="298" width="6" height="10" fill="#4A0F2B"></rect><path class="shade" d="M750 318 L770 318 L764 308 L756 308Z"></path><text x="650" y="312" font-family="Josefin Sans, sans-serif" font-size="14" font-weight="600" fill="#4A0F2B">Jopling</text><g transform="translate(702 388) scale(1.05)"><g class="a d1bob"><rect x="-6" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="1.5" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="-9" y="-38" width="18" height="24" rx="5" fill="#3B2A33"></rect><rect x="-13" y="-36" width="5" height="16" rx="2.5" fill="#3B2A33" class="a d1wave"></rect><rect x="8" y="-36" width="5" height="16" rx="2.5" fill="#3B2A33"></rect><circle cx="0" cy="-30" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-24" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-46" r="8" fill="#F2C9A8"></circle><rect x="-6" y="-58" width="12" height="7" rx="1.5" fill="#3B2A33"></rect></g></g><text class="offtxt" x="650" y="330" font-family="Josefin Sans, sans-serif" font-size="13" fill="#7A4D62">Off duty</text></g><g id="room-henckels" class="room live {{ 'on' if vitals.staff.henckels else '' }}"><rect x="800" y="290" width="152" height="112" fill="#E3F2D5"></rect><rect x="800" y="386" width="152" height="16" fill="#E9B6C2"></rect><circle cx="920" cy="312" r="18" fill="#FFF3B5" class="a lamp d1lamp"></circle><rect x="917" y="298" width="6" height="10" fill="#4A0F2B"></rect><path class="shade" d="M910 318 L930 318 L924 308 L916 308Z"></path><text x="810" y="312" font-family="Josefin Sans, sans-serif" font-size="14" font-weight="600" fill="#4A0F2B">Henckels</text><g transform="translate(862 388) scale(1.05)"><g class="a d1bob"><rect x="-6" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="1.5" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="-9" y="-38" width="18" height="24" rx="5" fill="#5A7A2E"></rect><rect x="-13" y="-36" width="5" height="16" rx="2.5" fill="#5A7A2E" class="a d1wave"></rect><rect x="8" y="-36" width="5" height="16" rx="2.5" fill="#5A7A2E"></rect><circle cx="0" cy="-30" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-24" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-46" r="8" fill="#F2C9A8"></circle><rect x="-6" y="-58" width="12" height="7" rx="1.5" fill="#5A7A2E"></rect></g></g><text class="offtxt" x="810" y="330" font-family="Josefin Sans, sans-serif" font-size="13" fill="#7A4D62">Off duty</text></g><g id="room-serge" class="room live {{ 'on' if vitals.staff.serge else '' }}"><rect x="240" y="410" width="152" height="112" fill="#F3DDF0"></rect><rect x="240" y="506" width="152" height="16" fill="#E9B6C2"></rect><circle cx="360" cy="432" r="18" fill="#FFF3B5" class="a lamp d1lamp"></circle><rect x="357" y="418" width="6" height="10" fill="#4A0F2B"></rect><path class="shade" d="M350 438 L370 438 L364 428 L356 428Z"></path><text x="250" y="432" font-family="Josefin Sans, sans-serif" font-size="14" font-weight="600" fill="#4A0F2B">Serge</text><g transform="translate(302 508) scale(1.05)"><g class="a d1bob"><rect x="-6" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="1.5" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="-9" y="-38" width="18" height="24" rx="5" fill="#8E1F48"></rect><rect x="-13" y="-36" width="5" height="16" rx="2.5" fill="#8E1F48" class="a d1wave"></rect><rect x="8" y="-36" width="5" height="16" rx="2.5" fill="#8E1F48"></rect><circle cx="0" cy="-30" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-24" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-46" r="8" fill="#F2C9A8"></circle><rect x="-6" y="-58" width="12" height="7" rx="1.5" fill="#8E1F48"></rect></g></g><text class="offtxt" x="250" y="450" font-family="Josefin Sans, sans-serif" font-size="13" fill="#7A4D62">Off duty</text></g><g id="room-dimitri" class="room live {{ 'on' if vitals.staff.dimitri else '' }}"><rect x="400" y="410" width="152" height="112" fill="#E0E0F5"></rect><rect x="400" y="506" width="152" height="16" fill="#E9B6C2"></rect><circle cx="520" cy="432" r="18" fill="#FFF3B5" class="a lamp d1lamp"></circle><rect x="517" y="418" width="6" height="10" fill="#4A0F2B"></rect><path class="shade" d="M510 438 L530 438 L524 428 L516 428Z"></path><text x="410" y="432" font-family="Josefin Sans, sans-serif" font-size="14" font-weight="600" fill="#4A0F2B">Dimitri</text><g transform="translate(462 508) scale(1.05)"><g class="a d1bob"><rect x="-6" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="1.5" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="-9" y="-38" width="18" height="24" rx="5" fill="#2F2B4A"></rect><rect x="-13" y="-36" width="5" height="16" rx="2.5" fill="#2F2B4A" class="a d1wave"></rect><rect x="8" y="-36" width="5" height="16" rx="2.5" fill="#2F2B4A"></rect><circle cx="0" cy="-30" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-24" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-46" r="8" fill="#F2C9A8"></circle><rect x="-6" y="-58" width="12" height="7" rx="1.5" fill="#2F2B4A"></rect></g></g><text class="offtxt" x="410" y="450" font-family="Josefin Sans, sans-serif" font-size="13" fill="#7A4D62">Off duty</text></g><g id="room-server" class="room live {{ 'on' if vitals.staff.server else '' }}"><rect x="640" y="410" width="312" height="112" fill="#FFF3D6"></rect><rect x="640" y="506" width="312" height="16" fill="#E9B6C2"></rect><rect x="760" y="466" width="150" height="42" rx="4" fill="#8E1F48"></rect><rect x="754" y="460" width="162" height="8" rx="3" fill="#F7DE9A"></rect><g class="a d1bell"><path d="M870 460 a14 14 0 0 1 28 0Z" fill="#E7C15C"></path><circle cx="884" cy="444" r="3" fill="#E7C15C"></circle></g><g transform="translate(820 462) scale(1.05)"><g class="a d1bob"><rect x="-6" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="1.5" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="-9" y="-38" width="18" height="24" rx="5" fill="#6C4E9E"></rect><rect x="-13" y="-36" width="5" height="16" rx="2.5" fill="#6C4E9E" class="a d1wave"></rect><rect x="8" y="-36" width="5" height="16" rx="2.5" fill="#6C4E9E"></rect><circle cx="0" cy="-30" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-24" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-46" r="8" fill="#F2C9A8"></circle><rect x="-6" y="-58" width="12" height="7" rx="1.5" fill="#6C4E9E"></rect></g></g><text x="650" y="432" font-family="Josefin Sans, sans-serif" font-size="14" font-weight="600" fill="#4A0F2B">Lobby · Gustave</text><g transform="translate(680 454)"><rect width="44" height="54" rx="22" fill="#A9D8C5" stroke="#4A0F2B" stroke-width="3"></rect><rect class="a d1door" x="20" y="4" width="4" height="46" fill="#4A0F2B"></rect></g></g><rect x="562" y="170" width="76" height="352" fill="#4A0F2B"></rect><rect x="566" y="266" width="68" height="4" fill="#7A3A57"></rect><rect x="566" y="386" width="68" height="4" fill="#7A3A57"></rect><rect x="566" y="506" width="68" height="4" fill="#7A3A57"></rect><rect x="598" y="170" width="4" height="352" fill="#2A0817"></rect><g class="a d1lift"><rect x="568" y="180" width="64" height="88" rx="4" fill="#F7DE9A"></rect><rect x="574" y="188" width="52" height="56" fill="#FFF7DA"></rect><g transform="translate(600 262) scale(0.82)"><g class="a "><rect x="-6" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="1.5" y="-16" width="4.5" height="16" rx="2" fill="#2B1B24"></rect><rect x="-9" y="-38" width="18" height="24" rx="5" fill="#8E1F48"></rect><rect x="-13" y="-36" width="5" height="16" rx="2.5" fill="#8E1F48" class="a "></rect><rect x="8" y="-36" width="5" height="16" rx="2.5" fill="#8E1F48"></rect><circle cx="0" cy="-30" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-24" r="1.3" fill="#F6E7B0"></circle><circle cx="0" cy="-46" r="8" fill="#F2C9A8"></circle><rect x="-6" y="-58" width="12" height="7" rx="1.5" fill="#8E1F48"></rect></g></g></g><rect x="200" y="522" width="800" height="18" rx="4" fill="#8E1F48"></rect><rect x="250" y="538" width="700" height="10" fill="#C24D6E"></rect><circle class="a d1snow" style="animation-delay:-0s" cx="60" cy="-10" r="4" fill="#FFFFFF"></circle><circle class="a d1snow" style="animation-delay:-2s" cx="150" cy="-10" r="3" fill="#FFFFFF"></circle><circle class="a d1snow" style="animation-delay:-5s" cx="310" cy="-10" r="3" fill="#FFFFFF"></circle><circle class="a d1snow" style="animation-delay:-1s" cx="470" cy="-10" r="4" fill="#FFFFFF"></circle><circle class="a d1snow" style="animation-delay:-3s" cx="700" cy="-10" r="3" fill="#FFFFFF"></circle><circle class="a d1snow" style="animation-delay:-6s" cx="860" cy="-10" r="3" fill="#FFFFFF"></circle><circle class="a d1snow" style="animation-delay:-2s" cx="1010" cy="-10" r="4" fill="#FFFFFF"></circle><circle class="a d1snow" style="animation-delay:-4s" cx="1120" cy="-10" r="3" fill="#FFFFFF"></circle><circle class="a d1snow" style="animation-delay:-7s" cx="90" cy="-10" r="3" fill="#FFFFFF"></circle><circle class="a d1snow" style="animation-delay:-1s" cx="1160" cy="-10" r="4" fill="#FFFFFF"></circle><circle class="a d1snow" style="animation-delay:-6s" cx="520" cy="-10" r="3" fill="#FFFFFF"></circle><circle class="a d1snow" style="animation-delay:-8s" cx="980" cy="-10" r="3" fill="#FFFFFF"></circle></svg></div>
 
-  <!-- Metrics -->
-  <div class="metrics">
-    <div class="card">
-      <div class="card-label">CPU Load</div>
-      <div><span id="cpu-val" class="card-value">{{ "%.1f"|format(vitals.cpu_percent) }}</span><span class="card-unit">%</span></div>
-      <div class="card-bar"><div id="cpu-bar" class="card-bar-fill" style="width:{{ vitals.cpu_percent }}%"></div></div>
-    </div>
-    <div class="card">
-      <div class="card-label">Memory</div>
-      <div><span id="ram-val" class="card-value">{{ "%.1f"|format(vitals.ram_percent) }}</span><span class="card-unit">%</span></div>
-      <div class="card-bar"><div id="ram-bar" class="card-bar-fill" style="width:{{ vitals.ram_percent }}%"></div></div>
-    </div>
-    <div class="card">
-      <div class="card-label">Disk Free</div>
-      <div><span id="disk-val" class="card-value">{{ vitals.disk_free }}</span><span class="card-unit">GB</span></div>
-    </div>
-    <div class="card">
-      <div class="card-label">Battery</div>
-      {% if vitals.battery_percent is not none %}
-      <div><span id="bat-val" class="card-value">{{ vitals.battery_percent|int }}</span><span class="card-unit">%</span></div>
-      <div class="card-bar"><div id="bat-bar" class="card-bar-fill" style="width:{{ vitals.battery_percent }}%; background:{% if vitals.battery_plugged %}var(--green){% else %}var(--gold){% endif %}"></div></div>
-      {% else %}
-      <div class="card-value" style="font-size:1.1rem;color:var(--muted)">N/A</div>
-      {% endif %}
-    </div>
-  </div>
+<section class="wrap sec"><p class="eyb" id="today"></p><h1 id="greet" style="font-size:clamp(38px,5.4vw,64px);max-width:22ch">Welcome back.</h1><p id="summary" style="font-size:19px;margin:12px 0 0;max-width:52ch"></p></section>
 
-  <!-- Staff + Ports -->
-  <div class="row2">
-    <div class="card">
-      <div class="section-label">Staff On Duty</div>
-      <div class="staff-grid">
-        <div class="staff-item"><span id="dot-serge"    class="sdot {{ 'on' if vitals.staff.serge else 'off' }}"></span>Serge</div>
-        <div class="staff-item"><span id="dot-dimitri"  class="sdot {{ 'on' if vitals.staff.dimitri else 'off' }}"></span>Dimitri</div>
-        <div class="staff-item"><span id="dot-jopling"  class="sdot {{ 'on' if vitals.staff.jopling else 'off' }}"></span>Jopling</div>
-        <div class="staff-item"><span id="dot-henckels" class="sdot {{ 'on' if vitals.staff.henckels else 'off' }}"></span>Henckels</div>
-        <div class="staff-item"><span id="dot-server"   class="sdot on"></span>Server</div>
-      </div>
-      <div style="margin-top:.85rem" class="zero-info">Serge moved <strong id="serge-today">{{ vitals.serge_moves_today }}</strong> file(s) today</div>
-    </div>
-    <div class="card">
-      <div class="section-label">Ports — Dimitri</div>
-      <div class="ports-row" id="ports-row">
-        {% for p in vitals.ports %}
-        <span class="port-pill" id="port-{{ p.port }}">
-          <span class="pdot {{ 'on' if p.live else 'off' }}"></span>{{ p.port }}
-        </span>
-        {% endfor %}
-        {% if not vitals.ports %}
-        <span style="font-size:.8rem;color:var(--muted)">No ports configured</span>
-        {% endif %}
-      </div>
-    </div>
-  </div>
+<section class="wrap sec"><h2>The vitals</h2><div class="g4">
+<div class="pl"><div class="pk">Processor</div><span id="cpu-val" class="pv">{{ "%.1f"|format(vitals.cpu_percent) }}</span><span class="pu">%</span><div class="vbar"><i id="cpu-bar" style="width:{{ vitals.cpu_percent }}%"></i></div></div>
+<div class="pl"><div class="pk">Memory</div><span id="ram-val" class="pv">{{ "%.1f"|format(vitals.ram_percent) }}</span><span class="pu">%</span><div class="vbar"><i id="ram-bar" style="width:{{ vitals.ram_percent }}%"></i></div></div>
+<div class="pl"><div class="pk">Disk free</div><span id="disk-val" class="pv">{{ vitals.disk_free }}</span><span class="pu">GB</span></div>
+<div class="pl"><div class="pk">Battery</div>{% if vitals.battery_percent is not none %}<span id="bat-val" class="pv">{{ vitals.battery_percent|int }}</span><span class="pu">%</span><div class="vbar"><i id="bat-bar" style="width:{{ vitals.battery_percent }}%"></i></div>{% else %}<span class="pv">Mains</span>{% endif %}</div>
+</div></section>
 
-  <!-- Serge Feed + Focus -->
-  <div class="row2">
-    <div class="card">
-      <div class="section-label">Serge — Recent Moves</div>
-      <div class="feed" id="serge-feed">
-        <div class="feed-empty" id="feed-empty">Loading…</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="section-label">Ivan — Focus Mode</div>
-
-      <!-- History stats -->
-      <div id="focus-history-block">
-        <div class="focus-stats">
-          <div>
-            <div class="focus-stat-val" id="stat-today">—</div>
-            <div class="focus-stat-label">Today</div>
-          </div>
-          <div>
-            <div class="focus-stat-val" id="stat-week">—</div>
-            <div class="focus-stat-label">This week</div>
-          </div>
-        </div>
-        <div class="focus-chart" id="focus-chart"></div>
-        <div class="focus-chart-labels" id="focus-chart-labels"></div>
-      </div>
-
-      <!-- Shown when no session is active -->
-      <div id="start-controls">
-        <div class="focus-presets">
-          <button class="focus-btn start-btn" onclick="startFocus(25)">25 min</button>
-          <button class="focus-btn start-btn" onclick="startFocus(50)">50 min</button>
-          <button class="focus-btn start-btn" onclick="startFocus(90)">90 min</button>
-        </div>
-        <div class="focus-custom">
-          <input type="number" id="custom-min" class="focus-input" min="1" max="480" placeholder="Custom min…">
-          <button class="focus-btn start-btn" onclick="startCustom()">Start</button>
-        </div>
-      </div>
-
-      <!-- Shown only when a session is running -->
-      <div id="session-controls" class="focus-session" style="display:none">
-        <button class="focus-btn pause-btn"  id="btn-pause"  onclick="pauseFocus()">Pause</button>
-        <button class="focus-btn resume-btn" id="btn-resume" onclick="resumeFocus()" style="display:none">Resume</button>
-        <button class="focus-btn stop-btn"   id="btn-stop"   onclick="stopFocus()">Stop</button>
-      </div>
-
-      <div class="focus-progress"><div id="focus-fill" class="focus-progress-fill" style="width:0%"></div></div>
-      <div class="focus-timer" id="focus-timer"></div>
-    </div>
-  </div>
-
-  <!-- Zero Actions -->
-  <div class="card">
-    <div class="section-label">Zero — Maintenance &nbsp;·&nbsp; Last sweep: <strong id="zero-last">{{ vitals.zero_last_run }}</strong></div>
-    <div class="actions">
-      <button class="btn btn-gold" id="btn-clean">Sweep Screenshots</button>
-      <button class="btn btn-ghost" id="btn-old">Archive Old Downloads</button>
-      <button class="btn btn-ghost" id="btn-undo">↩ Undo Last Serge Move</button>
-    </div>
-  </div>
-
+<section class="wrap sec" id="rooms"><h2>Who is on duty</h2><div class="rooms">
+<div class="cd"><div class="rh"><span id="dot-serge" class="sdot {{ 'on' if vitals.staff.serge else 'off' }}"></span><h3>Serge</h3></div><p class="rd">Files everything that lands in Downloads and on the Desktop.</p><p style="margin:0 0 10px">Filed <strong id="serge-today">{{ vitals.serge_moves_today }}</strong> today.</p><div id="serge-feed" class="feed"><p id="feed-empty" class="rd">Loading the move log.</p></div><button id="btn-undo" class="b1">Undo the last move</button></div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="cd"><div class="rh"><span id="dot-dimitri" class="sdot {{ 'on' if vitals.staff.dimitri else 'off' }}"></span><h3>Dimitri</h3></div><p class="rd">Keeps watch on the ports you care about.</p><div class="ports">{% for p in vitals.ports %}<span class="port-pill" id="port-{{ p.port }}"><span class="pdot {{ 'on' if p.live else 'off' }}"></span>{{ p.port }}</span>{% endfor %}{% if not vitals.ports %}<span class="rd">No ports set in config.py.</span>{% endif %}</div></div>
+<div class="cd"><div class="rh"><span id="dot-jopling" class="sdot {{ 'on' if vitals.staff.jopling else 'off' }}"></span><h3>Jopling</h3></div><p class="rd">Speaks up when a process runs away with the processor or memory.</p></div>
+<div class="cd"><div class="rh"><span id="dot-henckels" class="sdot {{ 'on' if vitals.staff.henckels else 'off' }}"></span><h3>Henckels</h3></div><p class="rd">Checks the network and Wi-Fi connection.</p></div>
+<div class="cd"><div class="rh"><span id="dot-server" class="sdot {{ 'on' if vitals.staff.server else 'off' }}"></span><h3>Gustave</h3></div><p class="rd">Runs this front desk and the morning briefing.</p></div>
 </div>
+<div class="cd"><h3>On the schedule</h3><ul class="sched">
+<li><b>Zero</b><span>Sweeps old screenshots and duplicates. Last sweep: <strong id="zero-last">{{ vitals.zero_last_run }}</strong>.</span></li>
+<li><b>Kovacs</b><span>Daily at 8 pm, reminds you about uncommitted git work.</span></li>
+<li><b>Clotilde</b><span>Daily at 3 am, clears caches.</span></li>
+<li><b>Ludwig</b><span>Sundays at 10 am, a full health check.</span></li>
+<li><b>Agatha</b><span>On call, archives projects and backs up dotfiles.</span></li>
+<li><b>Ivan</b><span>On call, keeps the door shut while you focus.</span></li></ul></div>
+</div></section>
 
-<div id="toast"></div>
+<section class="wrap sec" id="focus"><h2>Focus with Ivan</h2><div class="cd focus">
+<div><svg class="ring" viewBox="0 0 360 360" role="img" aria-label="Focus timer"><circle cx="180" cy="180" r="150" fill="none" stroke="#E8C9D3" stroke-width="22"></circle><circle id="ring-arc" cx="180" cy="180" r="150" fill="none" stroke="#8E1F48" stroke-width="22" stroke-linecap="round" stroke-dasharray="942" stroke-dashoffset="942" transform="rotate(-90 180 180)"></circle><text id="ring-time" x="180" y="192" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="60" font-weight="600">Off</text><text id="ring-sub" x="180" y="232" text-anchor="middle" font-family="Josefin Sans" font-size="18">Ivan is resting</text></svg><div class="focus-timer" id="focus-timer"></div><div class="focus-progress-fill" id="focus-fill"></div></div>
+<div><div style="display:flex;gap:18px;align-items:flex-start"><svg class="hanger" width="80" height="140" viewBox="0 0 96 170" aria-hidden="true"><rect width="96" height="170" rx="14" fill="#8E1F48"></rect><circle cx="48" cy="30" r="17" fill="#F6CAD2"></circle><text x="48" y="92" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="17" fill="#FFF6F8">Do not</text><text x="48" y="114" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="17" fill="#FFF6F8">disturb</text></svg><p style="margin:0">Ivan turns your distracting sites away for as long as you choose. No password, nothing to switch back off.</p></div>
+<div id="start-controls" style="margin-top:18px"><div class="ctl"><button class="b1" onclick="startFocus(25)">25 min</button><button class="b2" onclick="startFocus(50)">50</button><button class="b2" onclick="startFocus(90)">90</button><input id="custom-min" type="number" min="1" max="480" placeholder="min" aria-label="Custom minutes"><button class="b2" onclick="startCustom()">Start</button></div></div>
+<div id="session-controls" style="display:none;margin-top:18px"><div class="ctl"><button id="btn-pause" class="b2" onclick="pauseFocus()">Pause</button><button id="btn-resume" class="b2" style="display:none" onclick="resumeFocus()">Resume</button><button class="b1" onclick="stopFocus()">End session</button></div></div>
+<div class="stats"><div><div class="pk">Today</div><span id="stat-today" class="pv">&mdash;</span></div><div><div class="pk">This week</div><span id="stat-week" class="pv">&mdash;</span></div></div>
+<div id="focus-chart" class="chart"></div><div id="focus-chart-labels" class="chart-labels"></div></div>
+</div></section>
 
+<section class="wrap sec" id="housekeeping"><h2>Housekeeping</h2><div class="cd"><p style="margin:0 0 14px">Zero sweeps the Desktop of screenshots, and archives downloads you have not touched in a while. Serge's moves can always be undone.</p><div class="ctl"><button id="btn-clean" class="b1">Sweep the Desktop</button><button id="btn-old" class="b2">Archive old downloads</button></div></div></section>
+
+<footer class="foot"><div class="wrap"><h2>From the terminal</h2><div class="cmd"><div><code>gbh</code><br>Morning briefing</div><div><code>gbh compact</code><br>One-line status</div><div><code>gbh undo 3</code><br>Undo Serge's last 3 moves</div><div><code>gbh focus 50</code><br>50 minutes with Ivan</div></div></div></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
-  // ── Clock ──
+  var STAFF_KEYS=['serge','dimitri','jopling','henckels','server'];
+  var NAMES={serge:'Serge',dimitri:'Dimitri',jopling:'Jopling',henckels:'Henckels',server:'Gustave'};
+  var lastStaff=null;
+
+  // ── Clock, greeting and night shift ──
   function tick(){
-    var d = new Date();
-    document.getElementById('clock').textContent =
-      d.toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long'}) + ' — ' +
-      d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+    var d=new Date(), h=d.getHours();
+    document.getElementById('clock').textContent=d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('today').textContent=d.toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long'});
+    var g = h<5?'Good evening.':h<12?'Good morning.':h<17?'Good afternoon.':'Good evening.';
+    document.getElementById('greet').textContent=g;
+    document.body.classList.toggle('night', h>=20 || h<6);
   }
-  tick(); setInterval(tick, 1000);
+  tick(); setInterval(tick, 15000);
+
+  function summarize(staff){
+    if(!staff) return;
+    var off=STAFF_KEYS.filter(function(k){return !staff[k];});
+    var on=STAFF_KEYS.length-off.length;
+    var el=document.getElementById('summary');
+    if(!off.length){ el.textContent='All '+on+' of the always-on staff are at their posts. Nothing needs you.'; return; }
+    el.textContent=on+' of '+STAFF_KEYS.length+' always-on staff are at their posts. '+off.map(function(k){return NAMES[k];}).join(', ')+(off.length>1?' are':' is')+' off duty.';
+  }
 
   // ── Toast ──
-  var toastEl = document.getElementById('toast'), toastTid;
-  function toast(msg){ clearTimeout(toastTid); toastEl.textContent=msg; toastEl.classList.add('show'); toastTid=setTimeout(()=>toastEl.classList.remove('show'),3000); }
+  var toastEl=document.getElementById('toast'), toastTid;
+  function toast(msg){ clearTimeout(toastTid); toastEl.textContent=msg; toastEl.classList.add('show'); toastTid=setTimeout(function(){toastEl.classList.remove('show');},3000); }
 
   // ── Smooth number tween ──
   function tween(el, to){
-    var from = parseFloat(el.textContent)||0, steps=12, i=0;
-    var id = setInterval(function(){
-      i++; el.textContent = (from + (to-from)*(i/steps)).toFixed(1);
+    var from=parseFloat(el.textContent)||0, steps=12, i=0;
+    var id=setInterval(function(){
+      i++; el.textContent=(from+(to-from)*(i/steps)).toFixed(1);
       if(i>=steps){ el.textContent=to%1===0?to:to.toFixed(1); clearInterval(id); }
     },25);
   }
-
-  function setBar(id, pct, color){
-    var el = document.getElementById(id); if(!el) return;
-    el.style.width = Math.min(pct,100)+'%';
-    if(color) el.style.background = color;
-    else if(pct>80) el.style.background='var(--red)';
-    else if(pct>60) el.style.background='var(--gold-dim)';
-    else el.style.background='var(--gold)';
+  function setBar(id, pct){
+    var el=document.getElementById(id); if(!el) return;
+    el.style.width=Math.min(pct,100)+'%';
   }
 
   // ── WebSocket ──
-  var wsDot = document.getElementById('ws-dot');
-  var proto = location.protocol==='https:'?'wss:':'ws:';
-  var ws; var reconnectDelay=1000;
-
+  var wsDot=document.getElementById('ws-dot');
+  var proto=location.protocol==='https:'?'wss:':'ws:';
+  var ws, reconnectDelay=1000;
   function connect(){
-    ws = new WebSocket(proto+'//'+location.host+'/ws/vitals');
-    ws.onopen = function(){ wsDot.className='ws-dot live'; reconnectDelay=1000; };
-    ws.onclose = function(){ wsDot.className='ws-dot'; setTimeout(connect, reconnectDelay); reconnectDelay=Math.min(reconnectDelay*2,15000); };
-    ws.onmessage = function(ev){
-      var d = JSON.parse(ev.data);
-      tween(document.getElementById('cpu-val'), d.cpu_percent);
-      tween(document.getElementById('ram-val'), d.ram_percent);
-      document.getElementById('disk-val').textContent = d.disk_free;
-      setBar('cpu-bar', d.cpu_percent);
-      setBar('ram-bar', d.ram_percent);
-
-      if(d.battery_percent != null){
-        var bv = document.getElementById('bat-val');
-        if(bv) bv.textContent = Math.round(d.battery_percent);
-        setBar('bat-bar', d.battery_percent, d.battery_plugged?'var(--green)':'var(--gold)');
+    ws=new WebSocket(proto+'//'+location.host+'/ws/vitals');
+    ws.onopen=function(){ wsDot.className='ws-dot live'; reconnectDelay=1000; };
+    ws.onclose=function(){ wsDot.className='ws-dot'; setTimeout(connect, reconnectDelay); reconnectDelay=Math.min(reconnectDelay*2,15000); };
+    ws.onmessage=function(ev){
+      var d=JSON.parse(ev.data);
+      if(d.cpu_percent!=null){ tween(document.getElementById('cpu-val'), d.cpu_percent); setBar('cpu-bar', d.cpu_percent); }
+      if(d.ram_percent!=null){ tween(document.getElementById('ram-val'), d.ram_percent); setBar('ram-bar', d.ram_percent); }
+      if(d.disk_free!=null) document.getElementById('disk-val').textContent=d.disk_free;
+      if(d.battery_percent!=null){
+        var bv=document.getElementById('bat-val'); if(bv) bv.textContent=Math.round(d.battery_percent);
+        setBar('bat-bar', d.battery_percent);
       }
-
-      // Staff dots
-      ['serge','dimitri','jopling','henckels','server'].forEach(function(k){
-        var el = document.getElementById('dot-'+k); if(!el) return;
-        el.className = 'sdot '+(d.staff[k]?'on':'off');
-      });
-      document.getElementById('serge-today').textContent = d.serge_moves_today;
-
-      // Ports
+      if(d.staff){
+        lastStaff=d.staff;
+        STAFF_KEYS.forEach(function(k){
+          var dot=document.getElementById('dot-'+k); if(dot) dot.className='sdot '+(d.staff[k]?'on':'off');
+          var room=document.getElementById('room-'+k); if(room) room.classList.toggle('on', !!d.staff[k]);
+        });
+        summarize(d.staff);
+      }
+      if(d.serge_moves_today!=null) document.getElementById('serge-today').textContent=d.serge_moves_today;
       if(d.ports) d.ports.forEach(function(p){
-        var el = document.getElementById('port-'+p.port); if(!el) return;
-        var dot = el.querySelector('.pdot'); if(!dot) return;
-        dot.className = 'pdot '+(p.live?'on':'off');
+        var el=document.getElementById('port-'+p.port); if(!el) return;
+        var dot=el.querySelector('.pdot'); if(dot) dot.className='pdot '+(p.live?'on':'off');
       });
-
-      // Zero
-      var zl = document.getElementById('zero-last'); if(zl && d.zero_last_run) zl.textContent=d.zero_last_run;
-
-      // Focus
-      updateFocusUI(d.focus);
+      var zl=document.getElementById('zero-last'); if(zl && d.zero_last_run) zl.textContent=d.zero_last_run;
+      if(d.focus) updateFocusUI(d.focus);
     };
   }
   connect();
+  summarize({serge:{{ 'true' if vitals.staff.serge else 'false' }},dimitri:{{ 'true' if vitals.staff.dimitri else 'false' }},jopling:{{ 'true' if vitals.staff.jopling else 'false' }},henckels:{{ 'true' if vitals.staff.henckels else 'false' }},server:{{ 'true' if vitals.staff.server else 'false' }} });
 
   // ── Focus UI ──
+  var CIRC=942;
   function updateFocusUI(f){
-    var fill     = document.getElementById('focus-fill');
-    var timer    = document.getElementById('focus-timer');
-    var startCtl = document.getElementById('start-controls');
-    var sessCtl  = document.getElementById('session-controls');
-    var btnP     = document.getElementById('btn-pause');
-    var btnR     = document.getElementById('btn-resume');
-
+    var arc=document.getElementById('ring-arc'), rt=document.getElementById('ring-time'), rs=document.getElementById('ring-sub');
+    var fill=document.getElementById('focus-fill'), timer=document.getElementById('focus-timer');
+    var startCtl=document.getElementById('start-controls'), sessCtl=document.getElementById('session-controls');
+    var btnP=document.getElementById('btn-pause'), btnR=document.getElementById('btn-resume');
     if(!f || !f.active){
-      fill.style.width='0%'; fill.className='focus-progress-fill';
-      timer.textContent=''; timer.className='focus-timer';
-      if(startCtl) startCtl.style.display='';
-      if(sessCtl)  sessCtl.style.display='none';
+      document.body.classList.remove('focusing');
+      arc.setAttribute('stroke-dashoffset', CIRC); rt.textContent='Off'; rs.textContent='Ivan is resting';
+      fill.style.width='0%'; timer.textContent=''; timer.className='focus-timer';
+      startCtl.style.display=''; sessCtl.style.display='none';
       return;
     }
-
-    // Hide start controls, show session controls
-    if(startCtl) startCtl.style.display='none';
-    if(sessCtl)  sessCtl.style.display='';
-
-    var total = f.duration_min * 60;
-    var rem   = f.remaining_sec;
-    var pct   = total > 0 ? Math.min(100, (1 - rem/total)*100) : 0;
-    var m = Math.floor(rem/60), s = rem%60;
-    var timeStr = m+'m '+(s<10?'0':'')+s+'s';
-
+    document.body.classList.add('focusing');
+    startCtl.style.display='none'; sessCtl.style.display='';
+    var total=f.duration_min*60, rem=f.remaining_sec;
+    var frac=total>0?Math.min(1,Math.max(0,rem/total)):0;
+    arc.setAttribute('stroke-dashoffset', Math.round(CIRC*(1-frac)));
+    var m=Math.floor(rem/60), s=rem%60;
+    rt.textContent=m+':'+(s<10?'0':'')+s;
+    rs.textContent='left of '+f.duration_min+' minutes';
+    fill.style.width=((1-frac)*100)+'%';
     if(f.paused){
-      fill.style.width = pct+'%'; fill.className='focus-progress-fill paused';
-      timer.textContent = 'Paused — '+timeStr+' left'; timer.className='focus-timer paused';
-      if(btnP) btnP.style.display='none';
-      if(btnR) btnR.style.display='';
+      timer.textContent='Paused. The door is open until you resume.'; timer.className='focus-timer paused';
+      btnP.style.display='none'; btnR.style.display='';
     } else {
-      fill.style.width = pct+'%'; fill.className='focus-progress-fill';
-      timer.textContent = timeStr+' remaining'; timer.className='focus-timer';
-      if(btnP) btnP.style.display='';
-      if(btnR) btnR.style.display='none';
+      timer.textContent='The door is shut.'; timer.className='focus-timer';
+      btnP.style.display=''; btnR.style.display='none';
     }
   }
-
-  function startFocus(min){
-    fetch('/api/focus/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({minutes:min})})
-      .then(r=>r.json())
-      .then(function(){ toast('🔕 Focus started: '+min+' min'); })
-      .catch(function(){ toast('❌ Could not start focus'); });
+  function post(url, body, ok, fail){
+    var opts={method:'POST'};
+    if(body){ opts.headers={'Content-Type':'application/json'}; opts.body=JSON.stringify(body); }
+    fetch(url,opts).then(function(r){return r.json();}).then(function(j){ toast(ok); return j; }).catch(function(){ toast(fail); });
   }
+  function startFocus(min){ post('/api/focus/start',{minutes:min},'Focus started: '+min+' minutes','Could not start focus'); }
   function startCustom(){
-    var input = document.getElementById('custom-min');
-    var min = parseInt(input.value, 10);
-    if(!min || min < 1 || min > 480){
-      toast('⚠️ Enter a number between 1 and 480'); return;
-    }
-    input.value = '';
-    startFocus(min);
+    var input=document.getElementById('custom-min');
+    var min=parseInt(input.value,10);
+    if(!min || min<1 || min>480){ toast('Enter a number between 1 and 480'); return; }
+    input.value=''; startFocus(min);
   }
-  function stopFocus(){
-    fetch('/api/focus/stop',{method:'POST'})
-      .then(r=>r.json())
-      .then(function(){ toast('✅ Focus ended'); })
-      .catch(function(){ toast('❌ Could not stop focus'); });
-  }
-  function pauseFocus(){
-    fetch('/api/focus/pause',{method:'POST'})
-      .then(r=>r.json())
-      .then(function(){ toast('⏸ Focus paused'); })
-      .catch(function(){ toast('❌ Could not pause focus'); });
-  }
-  function resumeFocus(){
-    fetch('/api/focus/resume',{method:'POST'})
-      .then(r=>r.json())
-      .then(function(){ toast('▶ Focus resumed'); })
-      .catch(function(){ toast('❌ Could not resume focus'); });
-  }
-  // Allow Enter key in custom input to trigger start
-  document.getElementById('custom-min').addEventListener('keydown', function(e){
-    if(e.key==='Enter') startCustom();
-  });
+  function stopFocus(){ post('/api/focus/stop',null,'Focus ended','Could not stop focus'); }
+  function pauseFocus(){ post('/api/focus/pause',null,'Focus paused','Could not pause focus'); }
+  function resumeFocus(){ post('/api/focus/resume',null,'Focus resumed','Could not resume focus'); }
+  document.getElementById('custom-min').addEventListener('keydown',function(e){ if(e.key==='Enter') startCustom(); });
   window.startFocus=startFocus; window.startCustom=startCustom;
   window.stopFocus=stopFocus; window.pauseFocus=pauseFocus; window.resumeFocus=resumeFocus;
 
-  // ── Focus History ──
+  // ── Focus history ──
   function fmtDuration(sec){
-    var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60);
-    if(h > 0) return h+'h '+(m > 0 ? m+'m' : '');
-    if(m > 0) return m+'m';
+    var h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60);
+    if(h>0) return h+'h'+(m>0?' '+m+'m':'');
+    if(m>0) return m+'m';
     return '<1m';
   }
   function loadHistory(){
-    fetch('/api/focus/history?days=7').then(r=>r.json()).then(function(d){
+    fetch('/api/focus/history?days=7').then(function(r){return r.json();}).then(function(d){
       if(!d.history || !d.history.length) return;
-      var hist = d.history;
-
-      // Today and week totals
-      var todaySec = hist[hist.length-1].total_sec || 0;
-      var weekSec  = hist.reduce(function(a,b){ return a + (b.total_sec||0); }, 0);
-      document.getElementById('stat-today').textContent = todaySec > 0 ? fmtDuration(todaySec) : '—';
-      document.getElementById('stat-week').textContent  = weekSec  > 0 ? fmtDuration(weekSec)  : '—';
-
-      // Bar chart
-      var chart  = document.getElementById('focus-chart');
-      var labels = document.getElementById('focus-chart-labels');
-      var maxSec = Math.max.apply(null, hist.map(function(h){ return h.total_sec||0; })) || 1;
-      var today  = hist[hist.length-1].date;
-      chart.innerHTML = ''; labels.innerHTML = '';
-      var days = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+      var hist=d.history;
+      var todaySec=hist[hist.length-1].total_sec||0;
+      var weekSec=hist.reduce(function(a,b){return a+(b.total_sec||0);},0);
+      document.getElementById('stat-today').textContent=todaySec>0?fmtDuration(todaySec):'\u2014';
+      document.getElementById('stat-week').textContent=weekSec>0?fmtDuration(weekSec):'\u2014';
+      var chart=document.getElementById('focus-chart'), labels=document.getElementById('focus-chart-labels');
+      var maxSec=Math.max.apply(null,hist.map(function(h){return h.total_sec||0;}))||1;
+      var today=hist[hist.length-1].date;
+      chart.innerHTML=''; labels.innerHTML='';
+      var days=['Su','Mo','Tu','We','Th','Fr','Sa'];
       hist.forEach(function(h){
-        var pct = Math.max(4, Math.round(((h.total_sec||0) / maxSec) * 100));
-        var bar = document.createElement('div');
-        bar.className = 'focus-bar' + (h.date===today ? ' today' : '');
-        bar.style.height = pct+'%';
-        bar.title = h.date + ': ' + fmtDuration(h.total_sec||0);
+        var bar=document.createElement('div');
+        bar.className='focus-bar'+(h.date===today?' today':'');
+        bar.style.height=Math.max(4,Math.round(((h.total_sec||0)/maxSec)*100))+'%';
+        bar.title=h.date+': '+fmtDuration(h.total_sec||0);
         chart.appendChild(bar);
-        var lbl = document.createElement('span');
-        var d = new Date(h.date+'T12:00:00');
-        lbl.textContent = days[d.getDay()];
+        var lbl=document.createElement('span');
+        lbl.textContent=days[new Date(h.date+'T12:00:00').getDay()];
         labels.appendChild(lbl);
       });
     }).catch(function(){});
   }
-  loadHistory();
-  setInterval(loadHistory, 60000); // refresh every minute
+  loadHistory(); setInterval(loadHistory, 60000);
 
-  // ── Serge Feed ──
+  // ── Serge's move log ──
   function loadFeed(){
-    fetch('/api/serge/log').then(r=>r.json()).then(function(d){
-      var feed = document.getElementById('serge-feed');
-      var empty = document.getElementById('feed-empty');
-      if(!d.moves || !d.moves.length){ if(empty) empty.textContent='No moves yet.'; return; }
-      if(empty) empty.remove();
+    fetch('/api/serge/log').then(function(r){return r.json();}).then(function(d){
+      var feed=document.getElementById('serge-feed');
+      if(!d.moves || !d.moves.length){ feed.innerHTML=''; var p=document.createElement('p'); p.className='rd'; p.textContent='Nothing filed yet.'; feed.appendChild(p); return; }
       feed.innerHTML='';
       d.moves.forEach(function(m){
-        // m.filename is whatever a file on disk happened to be named — build
-        // this with textContent, not innerHTML, so a filename like
+        // Filenames come from disk: build with textContent so a name like
         // "<img src=x onerror=...>" renders as text instead of executing.
-        var el = document.createElement('div'); el.className='feed-item';
-        var t = new Date(m.ts); var timeStr = t.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
-        var name = document.createElement('span'); name.className='fi-name'; name.textContent = m.filename;
-        var cat  = document.createElement('span'); cat.className='fi-cat';   cat.textContent  = m.category;
-        var time = document.createElement('span'); time.className='fi-time'; time.textContent = timeStr;
-        el.append(name, cat, time);
-        feed.prepend(el);
+        var el=document.createElement('div'); el.className='feed-item';
+        var t=new Date(m.ts);
+        var name=document.createElement('span'); name.className='fi-name'; name.textContent=m.filename; name.title=m.filename;
+        var cat=document.createElement('span'); cat.className='fi-cat'; cat.textContent=m.category;
+        var time=document.createElement('span'); time.className='fi-time'; time.textContent=isNaN(t)?'':t.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+        el.append(name,cat,time);
+        feed.appendChild(el);
       });
     }).catch(function(){});
   }
@@ -744,21 +283,20 @@ body {
 
   // ── Buttons ──
   document.getElementById('btn-clean').addEventListener('click',function(){
-    toast('Running sweep…');
-    fetch('/api/clean',{method:'POST'}).then(r=>r.json()).then(j=>toast(j.message||'Done'));
+    toast('Zero is sweeping the Desktop');
+    fetch('/api/clean',{method:'POST'}).then(function(r){return r.json();}).then(function(j){toast(j.message||'Done');}).catch(function(){toast('Could not sweep');});
   });
   document.getElementById('btn-old').addEventListener('click',function(){
-    toast('Archiving old downloads…');
-    fetch('/api/clean/old',{method:'POST'}).then(r=>r.json()).then(j=>toast(j.message||'Done'));
+    toast('Archiving old downloads');
+    fetch('/api/clean/old',{method:'POST'}).then(function(r){return r.json();}).then(function(j){toast(j.message||'Done');}).catch(function(){toast('Could not archive');});
   });
   document.getElementById('btn-undo').addEventListener('click',function(){
-    fetch('/api/serge/undo',{method:'POST'}).then(r=>r.json()).then(function(j){
-      toast(j.results&&j.results[0]?j.results[0]:'Nothing to undo');
-      loadFeed();
-    });
+    fetch('/api/serge/undo',{method:'POST'}).then(function(r){return r.json();}).then(function(j){
+      toast(j.results&&j.results[0]?j.results[0]:'Nothing to undo'); loadFeed();
+    }).catch(function(){toast('Could not undo');});
   });
-
 })();
 </script>
+
 </body>
 </html>
