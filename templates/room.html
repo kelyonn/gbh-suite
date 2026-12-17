@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>{{ room.name }} · The GBH Suite</title>
+<link rel="icon" type="image/png" href="/static/favicon.png?v={{ favicon_v }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}.wrap{max-width:1200px;margin:0 auto;padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.bar{height:6px;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;border-radius:3px}button,.btn{min-height:44px;cursor:pointer;font:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s,background .2s,color .2s}button:hover,.btn:hover{transform:translateY(-2px)}svg .a{transform-box:fill-box}@media(max-width:820px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g2{grid-template-columns:minmax(0,1fr)}.hs{display:none!important}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}.nv{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}.nv a{color:#4A0F2B;text-decoration:none;font-weight:600}.nv a:hover{color:#8E1F48}
+h1,h2{font-family:"Bodoni Moda",Georgia,serif;font-weight:600;margin:0;line-height:1.05;color:#4A0F2B}h2{font-size:32px;margin-bottom:18px}
+.pl,.cd{background:#FFF6F8;border:2px solid #4A0F2B;border-radius:18px;padding:20px;box-shadow:6px 6px 0 #4A0F2B;transition:transform .25s,box-shadow .25s}.pl:hover,.cd:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 #4A0F2B}
+.pk{font-size:15px;font-weight:600;color:#7A3A57}.pv{font-family:"Bodoni Moda",serif;font-size:46px;font-weight:600}.pu{font-size:18px;margin-left:4px}.pl .bar{margin-top:12px}
+.rr{display:grid;grid-template-columns:14px 92px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px dashed #D79AAD}.rl{color:#6B3A50}.rw{font-size:14px;color:#6B3A50}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:#C9A7B5}.dot.on{background:#2E8B63;box-shadow:0 0 0 4px #CDEBDD;animation:d1p 2s infinite}.dot.sched{background:#E0A93B}.dot.idle{background:#8A7FB3}
+.pt{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:#FFFFFF;border:2px solid #4A0F2B;font-weight:600}
+.mv{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed #D79AAD}.mn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tg{font-size:13px;padding:3px 10px;border-radius:999px;background:#A9D8C5}.tm{font-size:14px;color:#6B3A50}
+.b1{background:#8E1F48;color:#FFF6F8;border:0;border-radius:999px;padding:0 22px;font-weight:600}.b2{background:transparent;color:#4A0F2B;border:2px solid #4A0F2B;border-radius:999px;padding:0 20px;font-weight:600}
+@keyframes d1b{50%{transform:translateY(-4px)}}@keyframes d1w{50%{transform:rotate(-40deg)}}@keyframes d1l{0%,12%{transform:translateY(0)}30%,45%{transform:translateY(120px)}62%,78%{transform:translateY(240px)}100%{transform:translateY(0)}}@keyframes d1s{to{transform:translateY(640px)}}@keyframes d1g{50%{opacity:.25}}@keyframes d1f{50%{transform:skewY(8deg)}}@keyframes d1c{to{transform:translateX(80px)}}@keyframes d1p{50%{box-shadow:0 0 0 7px #CDEBDD}}@keyframes d1r{0%,90%{transform:rotate(0)}94%{transform:rotate(-14deg)}98%{transform:rotate(12deg)}}@keyframes d1d{50%{transform:scaleX(.2)}}
+.d1bob{animation:d1b 1.6s ease-in-out infinite}.d1wave{transform-origin:50% 10%;animation:d1w 2.4s ease-in-out infinite}.d1lift{animation:d1l 9s ease-in-out infinite}.d1snow{animation:d1s 9s linear infinite}.d1lamp{animation:d1g 3s ease-in-out infinite}.d1fl{transform-origin:0 50%;animation:d1f 1.8s ease-in-out infinite}.d1cl{animation:d1c 14s ease-in-out infinite alternate}.d1bell{transform-origin:50% 100%;animation:d1r 4s infinite}.d1door{transform-origin:50% 50%;animation:d1d 3s ease-in-out infinite}h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:600;margin:0 0 10px;font-size:24px}.sec{padding-top:22px;padding-bottom:22px}.eyb{font-size:15px;color:#7A3A57;margin:0 0 6px}.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#fff;border:2px solid #4A0F2B;font-size:14px;font-weight:600}.room:hover{filter:brightness(1.04)}
+:root{--bg:#F6CAD2;--ink:#4A0F2B;--paper:#FFF6F8;--card-shadow:#4A0F2B;--sk1:#FBE3E7;--sk2:#F3B9C6;--mt1:#D9C9EE;--mt2:#BBA7DF;--gd:#F2E6EC;--muted:#6B3A50}
+body.night{--bg:#1E1433;--ink:#F3E6F0;--paper:#2A1D45;--card-shadow:#0E0A1A;--sk1:#2B1840;--sk2:#4A2B5E;--mt1:#5B4A7E;--mt2:#45356A;--gd:#D8D0E6;--muted:#CDBEDB}
+html,body{margin:0}body{font-family:"Josefin Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--bg);transition:background .4s}
+h1,h2,h3{color:var(--ink)}
+.pl,.cd{background:var(--paper);border-color:var(--ink);box-shadow:6px 6px 0 var(--card-shadow)}.pl:hover,.cd:hover{box-shadow:9px 9px 0 var(--card-shadow)}.pk,.eyb{color:var(--muted)}
+.nv a{color:var(--ink)}.b2{color:var(--ink);border-color:var(--ink)}
+.hero{display:block;width:100%;height:auto;border-radius:22px}.sk1{stop-color:var(--sk1)}.sk2{stop-color:var(--sk2)}.mt1{fill:var(--mt1)}.mt2{fill:var(--mt2)}.gd{fill:var(--gd)}.moonbite{fill:var(--sk1)}
+.nightonly{display:none}body.night .nightonly{display:inline}body.night .dayonly{display:none}
+.room .lamp{opacity:0}.room .shade{fill:#C9B9C2}.room.on .lamp{opacity:.55}.room.on .shade{fill:#F7DE9A}.room.live:not(.on) .d1bob,.room.live:not(.on) .d1wave,.room:not(.live) .lamp{animation:none}.room.on .offtxt{display:none}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:34px;height:34px}.brand b{font-family:"Bodoni Moda",serif;font-size:22px;font-weight:600}
+.live-pill{display:inline-flex;align-items:center;gap:8px;font-size:15px}.ws-dot{width:10px;height:10px;border-radius:50%;background:#C9A7B5}.ws-dot.live{background:#2E8B63;box-shadow:0 0 0 4px #CDEBDD;animation:d1p 2s infinite}
+.sec{padding-top:36px}.vbar{height:8px;border-radius:4px;background:#EAD3DB;overflow:hidden;margin-top:12px;border:1.5px solid var(--ink)}.vbar i{display:block;height:100%;width:0;background:#8E1F48;transition:width .5s}
+.sdot{width:12px;height:12px;border-radius:50%;display:inline-block;background:#C9A7B5;flex:none}.sdot.on{background:#2E8B63;box-shadow:0 0 0 4px #CDEBDD}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start}.rh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.rh h3{margin:0}.rd{color:var(--muted);margin:0 0 12px}
+.feed{max-height:260px;overflow:auto;margin-bottom:12px}.feed-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:9px 0;border-bottom:1.5px dashed #D79AAD;font-size:15px}.fi-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,Menlo,monospace;font-size:14px}.fi-cat{font-weight:600}.fi-time{color:var(--muted)}
+.ports{display:flex;flex-wrap:wrap;gap:10px}.port-pill{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:var(--paper);border:2px solid var(--ink);font-weight:600}.pdot{width:10px;height:10px;border-radius:50%;background:#C9A7B5}.pdot.on{background:#2E8B63}
+.sched{list-style:none;margin:0;padding:0}.sched li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1.5px dashed #D79AAD}.sched b{font-family:"Bodoni Moda",serif;font-size:19px}
+.focus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}@media(max-width:820px){.focus{grid-template-columns:minmax(0,1fr)}}
+.ring{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}#ring-arc{transition:stroke-dashoffset .5s}.ring text{fill:var(--ink)}
+.focus-progress-fill{display:none}.focus-timer{text-align:center;margin:10px 0 0;color:var(--muted);min-height:1.5em}.focus-timer.paused{color:#8E1F48}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ctl input{width:96px;min-height:44px;border-radius:999px;border:2px solid var(--ink);padding:0 14px;font:inherit;background:var(--paper);color:var(--ink)}
+.stats{display:flex;gap:28px;margin:18px 0}.stats .pv{font-size:34px}
+.chart{display:flex;gap:8px;align-items:flex-end;height:120px;margin-top:8px}.focus-bar{flex:1;background:#BBA7DF;border:2px solid var(--ink);border-radius:8px 8px 0 0;min-height:4px}.focus-bar.today{background:#8E1F48}.chart-labels{display:flex;gap:8px;margin-top:6px}.chart-labels span{flex:1;text-align:center;font-size:13px;font-weight:600}
+@keyframes hang{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}.hanger{transform-origin:50% 0;animation:hang 3s ease-in-out infinite;flex:none}body:not(.focusing) .hanger{animation:none}
+.foot{background:#8E1F48;color:#FFF6F8;padding:40px 0;margin-top:56px}.foot h2{color:#FFF6F8;font-size:26px}.cmd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.cmd div{background:#6E1838;border-radius:12px;padding:14px 16px}.cmd code{font-family:ui-monospace,Menlo,monospace;color:#F7DE9A;font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:#4A0F2B;color:#FFF6F8;padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:9;max-width:90vw}.toast.show{transform:translate(-50%,0)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #8E1F48;outline-offset:3px}
+.hero a{cursor:pointer}.hero a .room>rect:first-child{transition:filter .2s}.hero a:hover .room>rect:first-child,.hero a:focus-visible .room>rect:first-child{filter:brightness(1.08)}.hero a:hover .room>rect:first-child{stroke:var(--ink);stroke-width:4}.hero a:focus-visible{outline:none}.hero a:focus-visible .room>rect:first-child{stroke:#8E1F48;stroke-width:6}
+.rl{color:inherit;text-decoration:none;border-bottom:2px solid transparent}.rl:hover{border-bottom-color:currentColor}.hint{text-align:center;color:var(--muted);margin:12px 0 0;font-size:15px}
+
+.roomart{display:block;width:100%;height:auto;border-radius:22px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--card-shadow)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}@media(max-width:820px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.facts{margin:0;display:grid;grid-template-columns:minmax(110px,auto) minmax(0,1fr);gap:0 18px}.facts dt{font-weight:600;padding:10px 0;border-bottom:1.5px dashed #D79AAD}.facts dd{margin:0;padding:10px 0;border-bottom:1.5px dashed #D79AAD;overflow-wrap:anywhere}
+.notes{list-style:none;margin:0;padding:0}.notes li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1.5px dashed #D79AAD}.notes time{color:var(--muted);font-size:15px}@media(max-width:560px){.notes li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:6px 12px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);font-size:14px;font-weight:600}
+.doors{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px}.doors a{color:var(--ink);font-weight:600;text-decoration:none;padding:12px 20px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);box-shadow:4px 4px 0 var(--card-shadow)}.doors a:hover{box-shadow:6px 6px 0 var(--card-shadow)}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:600}
+
+</style>
+</head>
+<body>
+<nav class="wrap nv"><a class="brand rl" href="/"><img src="/static/favicon.png?v={{ favicon_v }}" alt=""><b>The GBH Suite</b></a>
+<div style="display:flex;flex-wrap:wrap;gap:22px"><a href="/">Lobby</a><a href="/rooms/{{ room.prev.slug }}">{{ room.prev.name }}</a><a href="/rooms/{{ room.next.slug }}">{{ room.next.name }}</a></div>
+<span class="live-pill"><span id="ws-dot" class="ws-dot"></span><span id="clock"></span></span></nav>
+
+<section class="wrap sec"><p class="eyb">{{ room.role }}</p>
+<h1 style="font-size:clamp(42px,6vw,72px);margin:0 0 10px">{{ room.name }}</h1>
+{% if room.live %}<p class="status" style="margin:0"><span id="room-dot" class="sdot {{ 'on' if vitals.staff[room.live] else 'off' }}"></span><span id="room-state" data-key="{{ room.live }}">{{ 'On duty' if vitals.staff[room.live] else 'Off duty' }}</span></p>
+{% else %}<p class="status" style="margin:0"><span class="sdot"></span><span>{{ room.when }}</span></p>{% endif %}
+</section>
+
+<div class="wrap sec">{% include 'rooms/' ~ room.slug ~ '.svg' %}</div>
+
+<section class="wrap sec"><div class="rgrid">
+<div class="cd"><h2 style="font-size:26px">What {{ room.name }} does</h2><p style="margin:0 0 14px">{{ room.about }}</p>{% if room.live %}<dl class="facts"><dt>Works</dt><dd>{{ room.when }}</dd></dl>{% endif %}</div>
+<div class="cd"><h2 style="font-size:26px">How {{ room.name }} is set up</h2><dl class="facts">{% for label, value in room.settings %}<dt>{{ label }}</dt><dd>{{ value }}</dd>{% endfor %}</dl><p class="rd" style="margin:14px 0 0">Change these in config.py.</p></div>
+</div></section>
+
+{% if room.slug == 'gustave' %}
+<section class="wrap sec"><h2>The vitals</h2><div class="g4">
+<div class="pl"><div class="pk">Processor</div><span id="cpu-val" class="pv">{{ "%.1f"|format(vitals.cpu_percent) }}</span><span class="pu">%</span><div class="vbar"><i id="cpu-bar" style="width:{{ vitals.cpu_percent }}%"></i></div></div>
+<div class="pl"><div class="pk">Memory</div><span id="ram-val" class="pv">{{ "%.1f"|format(vitals.ram_percent) }}</span><span class="pu">%</span><div class="vbar"><i id="ram-bar" style="width:{{ vitals.ram_percent }}%"></i></div></div>
+<div class="pl"><div class="pk">Disk free</div><span id="disk-val" class="pv">{{ vitals.disk_free }}</span><span class="pu">GB</span></div>
+<div class="pl"><div class="pk">Battery</div>{% if vitals.battery_percent is not none %}<span id="bat-val" class="pv">{{ vitals.battery_percent|int }}</span><span class="pu">%</span><div class="vbar"><i id="bat-bar" style="width:{{ vitals.battery_percent }}%"></i></div>{% else %}<span class="pv">Mains</span>{% endif %}</div>
+</div></section>
+{% elif room.slug == 'serge' %}
+<section class="wrap sec"><div class="cd"><h2 style="font-size:26px">Filed today: <span id="serge-today">{{ vitals.serge_moves_today }}</span></h2><div id="serge-feed" class="feed" style="max-height:420px"><p class="rd">Loading the move log.</p></div><button id="btn-undo" class="b1">Undo the last move</button></div></section>
+{% elif room.slug == 'dimitri' %}
+<section class="wrap sec"><div class="cd"><h2 style="font-size:26px">Ports on watch</h2><div class="ports">{% for p in vitals.ports %}<span class="port-pill" id="port-{{ p.port }}"><span class="pdot {{ 'on' if p.live else 'off' }}"></span>{{ p.port }}</span>{% endfor %}{% if not vitals.ports %}<span class="rd">No ports set in config.py.</span>{% endif %}</div></div></section>
+{% elif room.slug == 'zero' %}
+<section class="wrap sec"><div class="cd"><h2 style="font-size:26px">Ask Zero to clean</h2><p style="margin:0 0 14px">Last sweep: <strong id="zero-last">{{ vitals.zero_last_run }}</strong>. Serge's moves can always be undone, and nothing is deleted.</p><div class="ctl"><button id="btn-clean" class="b1">Sweep the Desktop</button><button id="btn-old" class="b2">Archive old downloads</button></div></div></section>
+{% elif room.slug == 'ivan' %}
+<section class="wrap sec"><div class="cd focus">
+<div><svg class="ring" viewBox="0 0 360 360" role="img" aria-label="Focus timer"><circle cx="180" cy="180" r="150" fill="none" stroke="#E8C9D3" stroke-width="22"></circle><circle id="ring-arc" cx="180" cy="180" r="150" fill="none" stroke="#8E1F48" stroke-width="22" stroke-linecap="round" stroke-dasharray="942" stroke-dashoffset="942" transform="rotate(-90 180 180)"></circle><text id="ring-time" x="180" y="192" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="60" font-weight="600">Off</text><text id="ring-sub" x="180" y="232" text-anchor="middle" font-family="Josefin Sans" font-size="18">Ivan is resting</text></svg><div class="focus-timer" id="focus-timer"></div><div class="focus-progress-fill" id="focus-fill"></div></div>
+<div><div style="display:flex;gap:18px;align-items:flex-start"><svg class="hanger" width="80" height="140" viewBox="0 0 96 170" aria-hidden="true"><rect width="96" height="170" rx="14" fill="#8E1F48"></rect><circle cx="48" cy="30" r="17" fill="#F6CAD2"></circle><text x="48" y="92" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="17" fill="#FFF6F8">Do not</text><text x="48" y="114" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="17" fill="#FFF6F8">disturb</text></svg><p style="margin:0">Pick a length and Ivan shuts the door. He opens it again by himself when the time is up.</p></div>
+<div id="start-controls" style="margin-top:18px"><div class="ctl"><button class="b1" onclick="startFocus(25)">25 min</button><button class="b2" onclick="startFocus(50)">50</button><button class="b2" onclick="startFocus(90)">90</button><input id="custom-min" type="number" min="1" max="480" placeholder="min" aria-label="Custom minutes"><button class="b2" onclick="startCustom()">Start</button></div></div>
+<div id="session-controls" style="display:none;margin-top:18px"><div class="ctl"><button id="btn-pause" class="b2" onclick="pauseFocus()">Pause</button><button id="btn-resume" class="b2" style="display:none" onclick="resumeFocus()">Resume</button><button class="b1" onclick="stopFocus()">End session</button></div></div>
+<div class="stats"><div><div class="pk">Today</div><span id="stat-today" class="pv">&mdash;</span></div><div><div class="pk">This week</div><span id="stat-week" class="pv">&mdash;</span></div></div>
+<div id="focus-chart" class="chart"></div><div id="focus-chart-labels" class="chart-labels"></div></div>
+</div></section>
+<section class="wrap sec"><div class="cd"><h2 style="font-size:26px">Turned away during focus</h2><div class="chips">{% for site in room.blocklist %}<span class="chip">{{ site }}</span>{% endfor %}</div></div></section>
+{% endif %}
+
+<section class="wrap sec"><div class="cd"><h2 style="font-size:26px">Lately from {{ room.name }}</h2>
+{% if room.notes %}<ul class="notes">{% for n in room.notes %}<li><time>{{ n.when }}</time><span>{{ n.message }}</span></li>{% endfor %}</ul>
+{% else %}<p class="rd" style="margin:0">Nothing from {{ room.name }} yet. Their notifications will show up here.</p>{% endif %}
+</div>
+<div class="doors"><a href="/rooms/{{ room.prev.slug }}">Previous room: {{ room.prev.name }}</a><a href="/">Back to the lobby</a><a href="/rooms/{{ room.next.slug }}">Next room: {{ room.next.name }}</a></div>
+</section>
+<div style="height:56px"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var STAFF_KEYS=['serge','dimitri','jopling','henckels','server'];
+  var NAMES={serge:'Serge',dimitri:'Dimitri',jopling:'Jopling',henckels:'Henckels',server:'Gustave'};
+  var lastStaff=null;
+  function $(id){ return document.getElementById(id); }
+  function setText(id, t){ var el=$(id); if(el) el.textContent=t; }
+
+  // ── Clock, greeting and night shift ──
+  function tick(){
+    var d=new Date(), h=d.getHours();
+    setText('clock', d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}));
+    setText('today', d.toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long'}));
+    setText('greet', h<5?'Good evening.':h<12?'Good morning.':h<17?'Good afternoon.':'Good evening.');
+    document.body.classList.toggle('night', h>=20 || h<6);
+  }
+  tick(); setInterval(tick, 15000);
+
+  function summarize(staff){
+    if(!staff) return;
+    var off=STAFF_KEYS.filter(function(k){return !staff[k];});
+    var on=STAFF_KEYS.length-off.length;
+    var el=$('summary'); if(!el) return;
+    if(!off.length){ el.textContent='All '+on+' of the always-on staff are at their posts. Nothing needs you.'; return; }
+    el.textContent=on+' of '+STAFF_KEYS.length+' always-on staff are at their posts. '+off.map(function(k){return NAMES[k];}).join(', ')+(off.length>1?' are':' is')+' off duty.';
+  }
+
+  // ── Toast ──
+  var toastEl=document.getElementById('toast'), toastTid;
+  function toast(msg){ clearTimeout(toastTid); toastEl.textContent=msg; toastEl.classList.add('show'); toastTid=setTimeout(function(){toastEl.classList.remove('show');},3000); }
+
+  // ── Smooth number tween ──
+  function tween(el, to){
+    if(!el) return;
+    var from=parseFloat(el.textContent)||0, steps=12, i=0;
+    var id=setInterval(function(){
+      i++; el.textContent=(from+(to-from)*(i/steps)).toFixed(1);
+      if(i>=steps){ el.textContent=to%1===0?to:to.toFixed(1); clearInterval(id); }
+    },25);
+  }
+  function setBar(id, pct){
+    var el=document.getElementById(id); if(!el) return;
+    el.style.width=Math.min(pct,100)+'%';
+  }
+
+  // ── WebSocket ──
+  var wsDot=document.getElementById('ws-dot');
+  var proto=location.protocol==='https:'?'wss:':'ws:';
+  var ws, reconnectDelay=1000;
+  function connect(){
+    ws=new WebSocket(proto+'//'+location.host+'/ws/vitals');
+    ws.onopen=function(){ wsDot.className='ws-dot live'; reconnectDelay=1000; };
+    ws.onclose=function(){ wsDot.className='ws-dot'; setTimeout(connect, reconnectDelay); reconnectDelay=Math.min(reconnectDelay*2,15000); };
+    ws.onmessage=function(ev){
+      var d=JSON.parse(ev.data);
+      if(d.cpu_percent!=null){ tween(document.getElementById('cpu-val'), d.cpu_percent); setBar('cpu-bar', d.cpu_percent); }
+      if(d.ram_percent!=null){ tween(document.getElementById('ram-val'), d.ram_percent); setBar('ram-bar', d.ram_percent); }
+      if(d.disk_free!=null) setText('disk-val', d.disk_free);
+      if(d.battery_percent!=null){
+        var bv=document.getElementById('bat-val'); if(bv) bv.textContent=Math.round(d.battery_percent);
+        setBar('bat-bar', d.battery_percent);
+      }
+      if(d.staff){
+        lastStaff=d.staff;
+        STAFF_KEYS.forEach(function(k){
+          var dot=document.getElementById('dot-'+k); if(dot) dot.className='sdot '+(d.staff[k]?'on':'off');
+          var room=document.getElementById('room-'+k); if(room) room.classList.toggle('on', !!d.staff[k]);
+        });
+        summarize(d.staff);
+        var st=$('room-state');
+        if(st && st.dataset.key){ var on=!!d.staff[st.dataset.key]; st.textContent=on?'On duty':'Off duty'; var sd=$('room-dot'); if(sd) sd.className='sdot '+(on?'on':'off'); }
+      }
+      if(d.serge_moves_today!=null) setText('serge-today', d.serge_moves_today);
+      if(d.ports) d.ports.forEach(function(p){
+        var el=document.getElementById('port-'+p.port); if(!el) return;
+        var dot=el.querySelector('.pdot'); if(dot) dot.className='pdot '+(p.live?'on':'off');
+      });
+      var zl=document.getElementById('zero-last'); if(zl && d.zero_last_run) zl.textContent=d.zero_last_run;
+      if(d.focus) updateFocusUI(d.focus);
+    };
+  }
+  connect();
+  summarize({serge:{{ 'true' if vitals.staff.serge else 'false' }},dimitri:{{ 'true' if vitals.staff.dimitri else 'false' }},jopling:{{ 'true' if vitals.staff.jopling else 'false' }},henckels:{{ 'true' if vitals.staff.henckels else 'false' }},server:{{ 'true' if vitals.staff.server else 'false' }} });
+
+  // ── Focus UI ──
+  var CIRC=942;
+  function updateFocusUI(f){
+    var arc=document.getElementById('ring-arc'), rt=document.getElementById('ring-time'), rs=document.getElementById('ring-sub');
+    var fill=document.getElementById('focus-fill'), timer=document.getElementById('focus-timer');
+    var startCtl=document.getElementById('start-controls'), sessCtl=document.getElementById('session-controls');
+    var btnP=document.getElementById('btn-pause'), btnR=document.getElementById('btn-resume');
+    if(!arc) return;
+    if(!f || !f.active){
+      document.body.classList.remove('focusing');
+      arc.setAttribute('stroke-dashoffset', CIRC); rt.textContent='Off'; rs.textContent='Ivan is resting';
+      fill.style.width='0%'; timer.textContent=''; timer.className='focus-timer';
+      startCtl.style.display=''; sessCtl.style.display='none';
+      return;
+    }
+    document.body.classList.add('focusing');
+    startCtl.style.display='none'; sessCtl.style.display='';
+    var total=f.duration_min*60, rem=f.remaining_sec;
+    var frac=total>0?Math.min(1,Math.max(0,rem/total)):0;
+    arc.setAttribute('stroke-dashoffset', Math.round(CIRC*(1-frac)));
+    var m=Math.floor(rem/60), s=rem%60;
+    rt.textContent=m+':'+(s<10?'0':'')+s;
+    rs.textContent='left of '+f.duration_min+' minutes';
+    fill.style.width=((1-frac)*100)+'%';
+    if(f.paused){
+      timer.textContent='Paused. The door is open until you resume.'; timer.className='focus-timer paused';
+      btnP.style.display='none'; btnR.style.display='';
+    } else {
+      timer.textContent='The door is shut.'; timer.className='focus-timer';
+      btnP.style.display=''; btnR.style.display='none';
+    }
+  }
+  function post(url, body, ok, fail){
+    var opts={method:'POST'};
+    if(body){ opts.headers={'Content-Type':'application/json'}; opts.body=JSON.stringify(body); }
+    fetch(url,opts).then(function(r){return r.json();}).then(function(j){ toast(ok); return j; }).catch(function(){ toast(fail); });
+  }
+  function startFocus(min){ post('/api/focus/start',{minutes:min},'Focus started: '+min+' minutes','Could not start focus'); }
+  function startCustom(){
+    var input=document.getElementById('custom-min');
+    var min=parseInt(input.value,10);
+    if(!min || min<1 || min>480){ toast('Enter a number between 1 and 480'); return; }
+    input.value=''; startFocus(min);
+  }
+  function stopFocus(){ post('/api/focus/stop',null,'Focus ended','Could not stop focus'); }
+  function pauseFocus(){ post('/api/focus/pause',null,'Focus paused','Could not pause focus'); }
+  function resumeFocus(){ post('/api/focus/resume',null,'Focus resumed','Could not resume focus'); }
+  if($('custom-min')) $('custom-min').addEventListener('keydown',function(e){ if(e.key==='Enter') startCustom(); });
+  window.startFocus=startFocus; window.startCustom=startCustom;
+  window.stopFocus=stopFocus; window.pauseFocus=pauseFocus; window.resumeFocus=resumeFocus;
+
+  // ── Focus history ──
+  function fmtDuration(sec){
+    var h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60);
+    if(h>0) return h+'h'+(m>0?' '+m+'m':'');
+    if(m>0) return m+'m';
+    return '<1m';
+  }
+  function loadHistory(){
+    if(!$('focus-chart')) return;
+    fetch('/api/focus/history?days=7').then(function(r){return r.json();}).then(function(d){
+      if(!d.history || !d.history.length) return;
+      var hist=d.history;
+      var todaySec=hist[hist.length-1].total_sec||0;
+      var weekSec=hist.reduce(function(a,b){return a+(b.total_sec||0);},0);
+      document.getElementById('stat-today').textContent=todaySec>0?fmtDuration(todaySec):'\u2014';
+      document.getElementById('stat-week').textContent=weekSec>0?fmtDuration(weekSec):'\u2014';
+      var chart=document.getElementById('focus-chart'), labels=document.getElementById('focus-chart-labels');
+      var maxSec=Math.max.apply(null,hist.map(function(h){return h.total_sec||0;}))||1;
+      var today=hist[hist.length-1].date;
+      chart.innerHTML=''; labels.innerHTML='';
+      var days=['Su','Mo','Tu','We','Th','Fr','Sa'];
+      hist.forEach(function(h){
+        var bar=document.createElement('div');
+        bar.className='focus-bar'+(h.date===today?' today':'');
+        bar.style.height=Math.max(4,Math.round(((h.total_sec||0)/maxSec)*100))+'%';
+        bar.title=h.date+': '+fmtDuration(h.total_sec||0);
+        chart.appendChild(bar);
+        var lbl=document.createElement('span');
+        lbl.textContent=days[new Date(h.date+'T12:00:00').getDay()];
+        labels.appendChild(lbl);
+      });
+    }).catch(function(){});
+  }
+  if($('focus-chart')){ loadHistory(); setInterval(loadHistory, 60000); }
+
+  // ── Serge's move log ──
+  function loadFeed(){
+    if(!$('serge-feed')) return;
+    fetch('/api/serge/log').then(function(r){return r.json();}).then(function(d){
+      var feed=document.getElementById('serge-feed');
+      if(!d.moves || !d.moves.length){ feed.innerHTML=''; var p=document.createElement('p'); p.className='rd'; p.textContent='Nothing filed yet.'; feed.appendChild(p); return; }
+      feed.innerHTML='';
+      d.moves.forEach(function(m){
+        // Filenames come from disk: build with textContent so a name like
+        // "<img src=x onerror=...>" renders as text instead of executing.
+        var el=document.createElement('div'); el.className='feed-item';
+        var t=new Date(m.ts);
+        var name=document.createElement('span'); name.className='fi-name'; name.textContent=m.filename; name.title=m.filename;
+        var cat=document.createElement('span'); cat.className='fi-cat'; cat.textContent=m.category;
+        var time=document.createElement('span'); time.className='fi-time'; time.textContent=isNaN(t)?'':t.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+        el.append(name,cat,time);
+        feed.appendChild(el);
+      });
+    }).catch(function(){});
+  }
+  if($('serge-feed')){ loadFeed(); setInterval(loadFeed, 5000); }
+
+  // ── Buttons ──
+  function on(id, fn){ var el=$(id); if(el) el.addEventListener('click', fn); }
+  on('btn-clean', function(){
+    toast('Zero is sweeping the Desktop');
+    fetch('/api/clean',{method:'POST'}).then(function(r){return r.json();}).then(function(j){toast(j.message||'Done');}).catch(function(){toast('Could not sweep');});
+  });
+  on('btn-old', function(){
+    toast('Archiving old downloads');
+    fetch('/api/clean/old',{method:'POST'}).then(function(r){return r.json();}).then(function(j){toast(j.message||'Done');}).catch(function(){toast('Could not archive');});
+  });
+  on('btn-undo', function(){
+    fetch('/api/serge/undo',{method:'POST'}).then(function(r){return r.json();}).then(function(j){
+      toast(j.results&&j.results[0]?j.results[0]:'Nothing to undo'); loadFeed();
+    }).catch(function(){toast('Could not undo');});
+  });
+})();
+</script>
+
+</body>
+</html>

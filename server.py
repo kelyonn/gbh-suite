@@ -27,6 +27,7 @@ BASE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE_DIR))
 
 import config  # noqa: E402
+import rooms as rooms_mod  # noqa: E402
 from staff import serge as serge_mod  # noqa: E402
 from staff import zero as zero_mod  # noqa: E402
 from staff.ivan import Ivan as IvanClass  # noqa: E402
@@ -352,15 +353,32 @@ templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
 # ── Routes ───────────────────────────────────────────────────────
 
+def _favicon_v() -> int:
+    favicon_path = BASE_DIR / "static" / "favicon.png"
+    return int(favicon_path.stat().st_mtime) if favicon_path.is_file() else 0
+
+
 @app.get("/")
 def index(request: Request):
     vitals = get_vitals()
-    favicon_path = BASE_DIR / "static" / "favicon.png"
-    favicon_v = int(favicon_path.stat().st_mtime) if favicon_path.is_file() else 0
     resp = templates.TemplateResponse(
         request=request,
         name="dashboard.html",
-        context={"vitals": vitals.to_dict(), "favicon_v": favicon_v},
+        context={"vitals": vitals.to_dict(), "favicon_v": _favicon_v()},
+    )
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+@app.get("/rooms/{slug}")
+def room_page(request: Request, slug: str):
+    room = rooms_mod.room_context(slug)
+    if room is None:
+        return JSONResponse({"error": f"No room called {slug!r}"}, status_code=404)
+    resp = templates.TemplateResponse(
+        request=request,
+        name="room.html",
+        context={"vitals": get_vitals().to_dict(), "favicon_v": _favicon_v(), "room": room},
     )
     resp.headers["Cache-Control"] = "no-store"
     return resp

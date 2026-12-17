@@ -140,7 +140,7 @@ gbh restore [snapshot]
 gbh open                   # http://127.0.0.1:2525
 ```
 
-A live dashboard: CPU, memory, disk and battery, every staff member's status, Serge's move feed, and Ivan's focus controls, updated twice a second over a WebSocket.
+A live dashboard drawn as the hotel in cross-section: CPU, memory, disk and battery, every staff member's status, Serge's move feed, and Ivan's focus controls, updated twice a second over a WebSocket. Click any room to open that staff member's own page, with their settings and what they've told you lately.
 
 Every notification is native, grouped per character in Notification Centre so they never pile up, with `terminal-notifier` as the fallback.
 
@@ -153,6 +153,7 @@ All settings (watched folders, destinations, blocked sites, critical ports, back
 ```
 main.py          the gbh command
 server.py        the dashboard (FastAPI, port 2525)
+rooms.py         what each room page shows
 config.py        every path, threshold and list
 installer.sh     one-shot setup
 staff/           one module per character, plus the shared notifier
